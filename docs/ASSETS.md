@@ -1,49 +1,34 @@
 # Sangam website assets
 
-Everything lives under `public/sangam/`, so the paths in the site are `/sangam/...`.
-Checked on 2026-11-27 against https://oae.iitd.ac.in (home page plus the gallery pages `/gallery8` = SANGAM 2024, `/gallery9` = SANGAM 2025, `/gallery11` = SANGAM 2026). The OAE site serves its images from a DigitalOcean Spaces bucket, so the source URLs below point at that bucket.
+Sangam images live under `public/sangam/`, so their paths in the site are `/sangam/...`.
+Gallery sources were checked on 27 Nov 2026 against https://oae.iitd.ac.in (`/gallery8` = SANGAM 2024, `/gallery9` = SANGAM 2025, `/gallery11` = SANGAM 2026). The OAE site serves its images from a DigitalOcean Spaces bucket, so the source URLs below point there.
 
-**PLACEHOLDER** = something we generated ourselves. Swap it for the official file before launch.
+## Images in use
 
-## Current artwork (2026-11-27)
-Some tables below describe earlier placeholder files that are no longer in the repo. The site now uses:
-
-| File | Source | Use |
+| File (under `public/`) | Source | Use |
 |---|---|---|
-| `logos/sangam_hero_logo.svg` | Drawn for this site, in the layout style of the Sportech 2026 hero logo. Not an official OAE logo. | Landing-page centre logo |
-| `logos/sangam_mark.svg` | Redrawn from the SANGAM 2026 stage backdrop | Navbar, marquee, loader, footer |
-| `hero/seated_thrower.svg` | Drawn for this site, on the same canvas as `/heroes/waves_only.png` | Landing-page wheelchair javelin thrower |
-| `/heroes/waves_only.png`, `/backgrounds/hero_night.png` | Sportech backgrounds with the standing figures removed | Landing-page background |
+| `sangam/logos/sangam_hero_logo.svg` | Drawn for this site, following the layout of the Sportech 2026 hero logo. **Not an official logo; needs OAE approval.** | Landing-page centre logo |
+| `sangam/logos/sangam_mark.svg` | Redrawn from the SANGAM 2026 stage backdrop. Replace with the official file when available. | Navbar, marquee, loader, footer, favicon |
+| `sangam/logos/sangam_mark_512.png` | Raster of the mark | Apple touch icon |
+| `sangam/hero/seated_thrower.svg` | Drawn for this site on the same 1394x962 canvas as the waves, so the two stay aligned | Landing-page wheelchair javelin thrower |
+| `heroes/waves_only.png` | Sportech waves background with the standing figure removed | Landing page |
+| `backgrounds/hero_night.png` | Sportech hero background with the faint standing figure removed | Landing page |
+| `logos/iitd_logo 1.png` | From the Sportech repo | Navbar and footer |
 
-## Logos (`public/sangam/logos/`)
+Other images in `public/backgrounds/`, `public/maps/` and `public/icons/` come from the Sportech repo. Confirm that they, and the layout of its hero logo, may be reused.
 
-| File | Source | Intended use | Dimensions | Size |
-|---|---|---|---|---|
-| `logos/sangam_logo_placeholder.svg` | **PLACEHOLDER**, generated | Landing-page/hero wordmark on dark backgrounds (white text) | 1400x400 viewBox | 4KB |
-| `logos/sangam_logo_placeholder_light.svg` | **PLACEHOLDER**, generated | Wordmark on light backgrounds (navy text), for the footer, register page and so on | 1400x400 viewBox | 4KB |
-| `logos/sangam_icon_placeholder.svg` | **PLACEHOLDER**, generated | Navbar/marquee icon (purple rounded square with a "confluence" mark) | 512x512 viewBox | 4KB |
-| `logos/sangam_icon_placeholder_512.png` | **PLACEHOLDER**, raster of the icon above | PWA/apple-touch icon, OG fallback | 512x512 | 60KB |
-| `logos/sangam_icon_placeholder_192.png` | **PLACEHOLDER**, raster of the icon above | PWA icon | 192x192 | 16KB |
-| `logos/sangam_favicon_placeholder.ico` | **PLACEHOLDER**, raster of the icon above | favicon (copy it to `app/favicon.ico` or reference it from metadata) | 16/32/48/64 | 12KB |
-| `logos/oae_logo.png` | https://rgs-bucket.sgp1.cdn.digitaloceanspaces.com/lmc/lms/2397b97c-f0f6-4468-9b92-905fc83c181a (OAE site header/preview image; the same art is also at https://rgs-bucket.sgp1.cdn.digitaloceanspaces.com/lmc/lms/e8ff8ae2-478a-4ae3-85c6-b4025f2cfeba). Cropped to content. | OAE logo on **light** backgrounds (its "Office of Accessible Education" text is black) | 734x715, transparent | 336KB |
-| `logos/oae_logo_white.png` | Derived from `oae_logo.png`: dark pixels recoloured to white | OAE logo on **dark** backgrounds (footer, hero partner strip) | 734x715, transparent | 296KB |
-| `logos/iitd_logo.png` | Resized copy of the repo's existing `public/logos/IITD_Logo.png` (official red IIT Delhi seal) | Navbar/footer partner logo | 800x796, transparent | 232KB |
+The logo lettering is vector paths, but "IIT DELHI'S" and the tagline are SVG text that uses fonts installed on the visitor's device.
 
-### About the official Sangam logo
-There **is** an official SANGAM 2026 logo: a purple, angular, slanted mark with a round "head" dot above the word "SANGAM 2026", and the tagline "Where inclusion takes the field". It shows on the stage screens and certificates in the 2026 photos (for example `gallery/sangam2026_16_medal_ceremony.jpg`), but **no downloadable logo file is published** on oae.iitd.ac.in, the IITD sites or the press coverage we found. The placeholders above follow its purple colour scheme but deliberately do **not** copy the mark. **Action:** ask the Sangam/OAE team for the vector files (SVG/AI/PDF: a wordmark plus an icon-only version) and drop them in under the same file names without `_placeholder`.
+## Unused files (safe to delete after a final check)
 
-## Hero (`public/sangam/hero/`)
+All under `public/sangam/`: `logos/sangam_logo_dark.svg`, `logos/sangam_logo_light.svg`, `logos/sangam_mark_192.png`, `logos/oae_logo.png`, `logos/oae_logo_white.png`, `logos/iitd_logo.png`, `hero/wheelchair_athlete.svg`, `hero/wheelchair_athlete.png`, `hero/wheelchair_athlete_white.svg`, `hero/wheelchair_athlete_white.png`.
 
-| File | Source | Intended use | Dimensions | Size |
-|---|---|---|---|---|
-| `hero/wheelchair_athlete.svg` | Generated: a line-art wheelchair racer (racing chair, athlete leaning forward and pushing the rim, speed lines). Stroke colour `rgb(150,220,255)`, the same light blue as `public/heroes/athlete_lightblue.svg` | Hero figure, the counterpart of `/heroes/athelete_wave_no_bg.png` | 900x640 viewBox, transparent | 8KB |
-| `hero/wheelchair_athlete_white.svg` | Same art, white strokes | Counterpart of `/heroes/athelete_white.png` | 900x640 viewBox, transparent | 8KB |
-| `hero/wheelchair_athlete.png` | Raster of the light-blue SVG | When a PNG is preferred (next/image, OG) | 1600x1138, transparent | 200KB |
-| `hero/wheelchair_athlete_white.png` | Raster of the white SVG | Same, white | 1600x1138, transparent | 128KB |
-
-The SVGs contain `<title>` text, but in the page treat them as decorative (`alt=""`) unless they carry meaning. They use `<mask>` elements with fixed IDs (`wa-*`, `waw-*`). That's fine through `<img>`/`next/image`. If you inline both variants on one page, the IDs are already distinct.
+The OAE logo came from https://rgs-bucket.sgp1.cdn.digitaloceanspaces.com/lmc/lms/2397b97c-f0f6-4468-9b92-905fc83c181a (`oae_logo_white.png` is a recoloured copy).
 
 ## Gallery (`public/sangam/gallery/`)
+
+These files are **git-ignored** and not on GitHub until OAE gives permission to reuse them.
+
 All gallery photos are official OAE photos, re-encoded as JPEG (quality ~80) and capped at 1600px on the long edge. Total size is about 8MB, so use `next/image` with `sizes`. The numbers in the file names give a suggested display order.
 
 | File | Source | Intended use | Dimensions | Size |
@@ -75,9 +60,9 @@ All gallery photos are official OAE photos, re-encoded as JPEG (quality ~80) and
 | `gallery/sangam2026_19_organising_team.jpg` | https://rgs-bucket.sgp1.cdn.digitaloceanspaces.com/lmc/lms/9a83800e-bbe1-41b5-86aa-16a0df9838bd (from https://oae.iitd.ac.in/gallery11) | gallery; suggested alt: "Sangam organising team" | 1430x953 | 336KB |
 
 ## Not found / gaps
-- **Official Sangam logo files**: none are published online (see above). Placeholders are in use. **Ask the Sangam team.**
+- **Official Sangam logo files**: none are published online. The site uses a redrawn mark and its own centre logo (see above). **Ask the Sangam team.**
 - **SANGAM 2025 photos**: `/gallery9` on the OAE site only has six small thumbnails (about 280x200 px, plus a 143x158 cover), which are too small for the gallery, so none are included. A 1200x675 press photo of 2025 blind cricket exists at https://cache.careers360.mobi/media/article_images/2025/2/28/iit-delhi-hosts-sangam-2025-intercollege-sports-event-for-stude_lnILQwV.jpg, but it is third-party (Careers360) and was **not** downloaded. Get originals from OAE.
-- **Real wheelchair-athlete cutout photo**: there's no suitable transparent or clean-background photo. The 2026 photos show wheelchair users only in group or award shots (for example `sangam2026_14_table_tennis_winners.jpg`), so the hero uses the generated line-art instead.
+- **Real wheelchair-athlete cutout photo**: there's no suitable transparent or clean-background photo. The 2026 photos show wheelchair users only in group or award shots (for example `sangam2026_14_table_tennis_winners.jpg`), so the hero uses generated line-art instead (`hero/seated_thrower.svg`).
 - **Photo consent/credit**: the photos come from OAE's public gallery. Confirm with OAE that they may be reused and how to credit them (no photographer is named on the site). Some show identifiable students with disabilities.
 - **IITD social posts (Instagram/LinkedIn)**: not reachable without logging in, so they weren't checked. They may have the logo and higher-resolution 2025 photos.
 - **Note for the content agent**: the OAE page `/gallery11` is titled "Open House 2024" but is linked from the home page as "SANGAM 2026". It mixes Sangam 2026 photos with Open House lecture-hall photos. Only the Sangam ones were used.

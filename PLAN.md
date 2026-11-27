@@ -1,66 +1,74 @@
-# Sangam Website — Plan & Progress Tracker
+# Sangam Website — Status & Remaining Tasks
 
 Sangam: IIT Delhi's sports fest for persons with disabilities (PwD), organised with the Office of Accessible Education (OAE, https://oae.iitd.ac.in).
-Base: design cloned from https://github.com/Sportech-2026/app (Next.js 16 + Tailwind 4), rebranded to Sangam.
-Scope of the website: showcase + registration (the app handles live scoring, QR, and navigation).
+Base: design adapted from https://github.com/Sportech-2026/app (Next.js 16 + Tailwind 4).
+Scope of this website so far: showcase + registration. The app is meant to handle live scoring, QR and navigation.
 
-Legend: [ ] todo · [~] in progress · [x] done · [!] blocked / needs input
+Legend: [ ] todo · [x] done · [!] blocked, needs input from OAE / the Sangam team
 
-## Phase 0 — Setup (lead)
-- [x] Clone Sportech repo into this folder, `npm install`, `git init`
-- [x] Write this plan
+_Last updated: 27 Nov 2026_
 
-## Phase 1 — Parallel workstreams (one agent each, separate files only)
+## Current status
 
-### A. Assets (agent: assets) — owns `public/sangam/**`, `docs/ASSETS.md`
-- [x] Sangam logo for the landing page (hero) — PLACEHOLDER; official logo needed from OAE
-- [x] General Sangam logo (navbar, favicon, marquee) — PLACEHOLDER
-- [x] Man on wheelchair hero image (look at how the Sportech hero athlete is used)
-- [x] Old Sangam photos for the gallery (oae.iitd.ac.in)
-- [x] OAE / IITD logos
-- [x] Write `docs/ASSETS.md` with the source URL for each file
+- The code is on `main` at https://github.com/SANGAM-2027/Frontend.
+- Runs in local development at http://localhost:3000. **Not deployed anywhere yet.**
+- Lint, type check and production build passed on the last code change.
+- **Not ready for public launch:** the registration and contact forms do not send anything yet.
 
-### B. Content data (agent: content) — owns `lib/data/**`, `docs/CONTENT.md`
-- [x] About Sangam / OAE text
-- [x] Events (para-sports, categories, eligibility, venue, schedule)
-- [x] Team data (OAE faculty, Sangam coordinators)
-- [x] FAQ, contact details, dates
-- [x] Record each source and mark anything unconfirmed `TODO(confirm)`
+## Done
 
-### C. Rebrand + accessibility (agent: rebrand) — owns `app/layout.tsx`, `app/page.tsx`, `app/robots.ts`, `app/sitemap.ts`, `app/globals.css`, `components/**` (except new files of D)
-- [x] Replace Sportech → Sangam everywhere (metadata, SEO, copy, alt text, package name)
-- [x] Accessibility toolbar: text size, high contrast, dyslexia-friendly font, reduce motion, underline links
-- [x] Skip-to-content link, keyboard focus styles, ARIA labels on the navbar/hamburger, `prefers-reduced-motion`
-- [x] Turn off the heavy loader/particles when reduced motion is on
+### Site
+- [x] Pages: Home, Gallery, Events, Team (includes About), Contact, Register, Screen reader access
+- [x] Rebrand from Sportech to Sangam; content in `lib/data/` with sources in `docs/CONTENT.md`
+- [x] Navbar: three links on each side, logo centred; hamburger menu on small screens and with large text
+- [x] `/about` redirects to `/team#about`
+- [x] Registration form (client-side validation) and contact form, with mock responses until the backend exists
 
-### D. New pages (agent: pages) — owns `app/register/**`, `app/contact/**`, `components/register/**`, `components/contact/**`
-- [x] Accessible registration form (participant / team / escort) with client-side validation; backend (NestJS) stub endpoint config
-- [x] Contact page
+### Landing page
+- [x] New centre logo in the Sportech hero style, centred over the underline
+- [x] Standing figures removed; wheelchair javelin thrower sits above the banner and floats with the ribbon
 
-## Phase 2 — Integration (lead)
-- [x] Dev server runs locally on http://localhost:3000; all 7 routes return 200
-- [x] Point `components/brand.ts` at the new logo, hero and favicon files
-- [x] Register/contact pages: change their own `<main>` to `<div>` (the layout now provides `<main id="main-content">`)
-- [x] Add basketball to the events (it was on the 2026 backdrop); set the 2024 first edition to 16 Mar 2024 (OAE About page)
-- [x] Fix the `images.qualities` warning and set `turbopack.root` in next.config.ts
-- [x] Wire `lib/data` into the About, Events, Team, and FAQ components
-- [x] Wire `public/sangam` assets into the Hero, Navbar, Marquee, Gallery, and Footer
-- [x] Add Register/Contact to the navbar (REGISTER currently links to the Sportech linktr.ee)
-- [x] Point `components/register/events-fallback.ts` at `lib/data/events`; use `lib/data/site` contact info on the contact page
-- [x] Make sure the skip link targets `#main-content` (used by /register and /contact)
-- [x] Remove leftover Sportech assets (team photos, sportech logos)
-- [x] `npm run build` + lint pass
-- [x] Visual check in the browser (fixed a hydration error and navbar overflow at tablet widths and large text)
-- [x] Events: details open over the card, equal card sizes, past events and past results removed
-- [x] About merged into Team (`/about` redirects to `/team#about`); the About "Past editions" block removed
-- [x] Landing page: new centre logo, standing figures removed, wheelchair javelin thrower, floating motion
-- [x] OAE accessibility options and a screen reader access page
-- [x] Commit and push to github.com/SANGAM-2027/Frontend (main, on top of its README). Gallery photos are git-ignored until OAE gives permission.
+### Events
+- [x] "Event details" opens over the card; all cards are the same size
+- [x] Past events and past results removed (also the "Past editions" block in About)
 
-## Open items needing confirmation (from brainstorm)
-- [x] Sangam logo: no file online, so the mark was redrawn as a vector from the 2026 stage backdrop (`public/sangam/logos/sangam_mark.svg`, `sangam_logo_{dark,light}.svg`). Replace it with the official vector when OAE shares one.
-- [!] Permission/credit for reusing the OAE Sangam photos on the website
-- [!] SANGAM 2025 photos (only thumbnails are online)
-- [!] Fest dates and the 2026/27 event list
-- [!] Sangam Gmail account (Monu sir confirmation)
+### Accessibility
+- [x] Toolbar: text size, letter spacing, line height, high contrast, light background, negative contrast, grayscale, readable font, underline links, big cursor, reading mask, reading guide, reduce motion
+- [x] Skip link, focus styles, ARIA labels, reduced-motion support
+- [x] Screen reader access page
+
+### Fixes
+- [x] Hydration error in the accessibility toolbar
+- [x] Navbar overflow at tablet widths and with large text
+- [x] Next.js dev badge covering the accessibility button
+
+## Remaining
+
+### Needed before launch
+- [ ] Connect the backend: set `NEXT_PUBLIC_API_URL` and provide `POST /registrations` and `POST /contact` (payloads in `lib/api.ts`). Until then, submissions are **not sent or saved**, so do not open registration to the public.
+- [ ] Agree how personal and disability data from registrations is stored, who can see it and how long it is kept; publish a privacy notice.
+- [!] Fest dates and registration deadline. `lib/data/site.ts` has placeholder dates of 16–17 Jan 2027.
+- [!] Final event list, venues, formats, categories and eligibility rules (`TODO(confirm)` in `lib/data/`)
+- [!] OAE permission and credit for the gallery photos. They are git-ignored, so **a deploy from GitHub has no gallery photos**.
+- [!] OAE approval for the centre logo and athlete artwork (drawn for this site, not official), and the official Sangam logo files
 - [!] Domain (GoDaddy) and hosting (Azure/AWS)
+- [ ] After choosing the domain, make both settings match: `SITE_URL` in `components/brand.ts` (`sangam-iitd.com`) and `site.url` in `lib/data/site.ts` (`sangam.iitd.ac.in`) currently differ.
+- [ ] If not hosting on Vercel, remove or replace `@vercel/analytics` and `@vercel/speed-insights`.
+- [!] Sangam Gmail account (waiting for Monu sir's confirmation)
+- [!] Student coordinator names and photos (five are "TBA"); consent from everyone listed on the Team page; staff photos
+- [!] SANGAM 2025 photos (only thumbnails are online)
+
+### Testing
+- [ ] Recheck phone layouts after the latest changes
+- [ ] Test with screen readers (VoiceOver, NVDA) and keyboard only
+- [ ] Check every accessibility option on every page, including combinations. Light background was only checked visually on the Team page.
+- [ ] Full WCAG 2.1 AA audit (it is the target; it has not been verified)
+- [ ] Submit both forms end to end once the backend is live
+
+### Later features (not built)
+- [ ] Schedules, leaderboards and organiser dashboards (listed in the repo description)
+
+### Cleanup (optional)
+- [ ] Delete unused images in `public/sangam/` (listed in `docs/ASSETS.md`)
+- [ ] Compress the large images in `public/backgrounds/` and `public/icons/sports/`
+- [ ] Check whether these notes in the local, uncommitted `todo.txt` still apply (they appear to come from Sportech): hamburger animation from the left (the menu slides from the right), hover effect on menu options, "update sportech logo"

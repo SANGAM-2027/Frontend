@@ -4,6 +4,11 @@ Data lives in `lib/data/` (`site.ts`, `about.ts`, `events.ts`, `team.ts`, `faq.t
 Anything unconfirmed is marked `// TODO(confirm): ...` in code and listed at the end of this file.
 Researched 27 Nov 2026.
 
+**What the site shows now:** past results and the "Past editions" block have been removed from the pages, and
+past-only events (carrom) are not listed. The edition facts below are kept as a research record, and edition
+history is still in `about.ts` (carrom is still in `events.ts`). The About summary, headline stats and gallery captions still mention earlier
+editions. About now appears on the Team page.
+
 ## Sources
 
 | ID | Source |
@@ -92,7 +97,7 @@ Photos are hosted on S3 (DigitalOcean CDN links). `image` is `null` until the as
 ## Needs confirmation from the Sangam team
 
 1. **Next edition**: name/year (assumed "SANGAM 2027", edition #4), exact dates (placeholder 16–17 Jan 2027) and registration deadline.
-2. **Whether 2024 was the first edition**, and its exact date and participation numbers.
+2. **2024 participation numbers** (the first edition is recorded as 16 March 2024, from the OAE About page, S2).
 3. **Venue(s)** for this edition, and the venue for each event (athletics ground, cricket ground, Mittal Sports Complex).
 4. **Event list** for this edition. Does carrom return? Are any new sports added?
 5. **Per-event details**: format, rules, team sizes, categories for athletics, table tennis, chess and carrom, and whether athletics includes non-visual classes.
@@ -103,6 +108,6 @@ Photos are hosted on S3 (DigitalOcean CDN links). `image` is `null` until the as
 10. **Consent** from the OAE faculty and staff to be listed on the site, plus their preferred contact details and photos.
 11. **Public points of contact** for the About page contact cards.
 12. **Dedicated Sangam email** (the Gmail account pending with Monu sir), plus any Sangam social media handles. None were found.
-13. **Domain**: `site.url` is a placeholder (`https://sangam.iitd.ac.in`).
-14. **Tagline**: "Where every athlete belongs" is an editorial placeholder.
+13. **Domain**: still a placeholder, and the code has two different values: `sangam.iitd.ac.in` (`lib/data/site.ts`) and `sangam-iitd.com` (`components/brand.ts`).
+14. **Tagline**: the site uses "Where inclusion takes the field", from the SANGAM 2026 stage backdrop. Confirm it carries over to the next edition.
 15. **2025 participant count discrepancy**: 110 vs 63 + 77 = 140, and 2026 is reported as ~300 vs 350+. The site uses "300+".
