@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-labelledby="wa-t">
+  <title id="wa-t">Line-art illustration of a wheelchair racing athlete</title>
+  <defs>
+    <mask id="wa-body" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="640">
+      <g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill-opacity="1"><path d="M300,350 Q330,395 398,402" stroke-width="48"/><path d="M398,402 Q360,428 300,432" stroke-width="36"/><path d="M300,352 Q385,298 478,288" stroke-width="74"/><path d="M478,288 L518,268" stroke-width="30"/><path d="M482,300 Q512,350 512,410" stroke-width="34"/><path d="M512,410 Q470,470 430,532" stroke-width="28"/><circle cx="548" cy="252" r="36" stroke-width="0"/><circle cx="432" cy="536" r="20" stroke-width="0"/></g>
+      <g fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M300,350 Q330,395 398,402" stroke-width="32"/><path d="M398,402 Q360,428 300,432" stroke-width="20"/><path d="M300,352 Q385,298 478,288" stroke-width="58"/><path d="M478,288 L518,268" stroke-width="14"/><path d="M482,300 Q512,350 512,410" stroke-width="18"/><path d="M512,410 Q470,470 430,532" stroke-width="12"/><circle cx="548" cy="252" r="28" stroke-width="0"/><circle cx="432" cy="536" r="12" stroke-width="0"/></g>
+    </mask>
+    <mask id="wa-knock" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="640">
+      <rect width="900" height="640" fill="#fff"/>
+      <g fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M300,350 Q330,395 398,402" stroke-width="48"/><path d="M398,402 Q360,428 300,432" stroke-width="36"/><path d="M300,352 Q385,298 478,288" stroke-width="74"/><path d="M478,288 L518,268" stroke-width="30"/><path d="M482,300 Q512,350 512,410" stroke-width="34"/><path d="M512,410 Q470,470 430,532" stroke-width="28"/><circle cx="548" cy="252" r="36" stroke-width="0"/><circle cx="432" cy="536" r="20" stroke-width="0"/></g>
+    </mask>
+    <linearGradient id="wa-speed" gradientUnits="userSpaceOnUse" x1="0" x2="170" y1="0" y2="0">
+      <stop offset="0" stop-color="rgb(150,220,255)" stop-opacity="0"/>
+      <stop offset="1" stop-color="rgb(150,220,255)" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#wa-speed)" stroke-width="6" stroke-linecap="round">
+    <line x1="20" y1="330" x2="150" y2="330"/>
+    <line x1="60" y1="400" x2="150" y2="400"/>
+    <line x1="0" y1="470" x2="148" y2="470"/>
+    <line x1="80" y1="540" x2="168" y2="540"/>
+  </g>
+  <g mask="url(#wa-knock)" fill="none" stroke="rgb(150,220,255)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="330" cy="440" r="160" stroke-width="10"/>
+    <circle cx="330" cy="440" r="144" stroke-width="4"/>
+    <circle cx="330" cy="440" r="134" stroke-width="5" stroke-dasharray="2 10" opacity="0.8"/>
+    <g stroke-width="2.5" opacity="0.55"><line x1="347.6" y1="443.6" x2="473.1" y2="469.0"/><line x1="343.5" y1="451.9" x2="439.4" y2="536.7"/><line x1="335.7" y1="457.1" x2="376.4" y2="578.4"/><line x1="326.4" y1="457.6" x2="301.0" y2="583.1"/><line x1="318.1" y1="453.5" x2="233.3" y2="549.4"/><line x1="312.9" y1="445.7" x2="191.6" y2="486.4"/><line x1="312.4" y1="436.4" x2="186.9" y2="411.0"/><line x1="316.5" y1="428.1" x2="220.6" y2="343.3"/><line x1="324.3" y1="422.9" x2="283.6" y2="301.6"/><line x1="333.6" y1="422.4" x2="359.0" y2="296.9"/><line x1="341.9" y1="426.5" x2="426.7" y2="330.6"/><line x1="347.1" y1="434.3" x2="468.4" y2="393.6"/></g>
+    <circle cx="330" cy="440" r="16" stroke-width="7"/>
+    <path d="M250,318 L246,420 Q252,452 318,452 L430,440" stroke-width="9"/>
+    <path d="M330,440 L520,505 L760,548" stroke-width="10"/>
+    <path d="M430,440 L520,505" stroke-width="7"/>
+    <path d="M700,520 L748,500 L770,520" stroke-width="7"/>
+    <circle cx="770" cy="560" r="40" stroke-width="8"/>
+    <circle cx="770" cy="560" r="8" stroke-width="5"/>
+  </g>
+  <rect width="900" height="640" fill="rgb(150,220,255)" mask="url(#wa-body)"/>
+  <g fill="none" stroke="rgb(150,220,255)" stroke-linecap="round" stroke-width="6">
+    <path d="M520,232 Q548,214 578,236" opacity="0.9"/>
+    <path d="M562,262 L586,258"/>
+  </g>
+  <line x1="150" y1="604" x2="860" y2="604" stroke="rgb(150,220,255)" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+</svg>
