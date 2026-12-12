@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { CheckCircle2, Mail, QrCode, Smartphone, CalendarDays } from "lucide-react";
+import { CheckCircle2, LogIn, QrCode, ShieldCheck } from "lucide-react";
 
 interface RegistrationSuccessProps {
     name: string;
     email: string;
     referenceId: string;
-    mock?: boolean;
     onRegisterAnother: () => void;
 }
 
@@ -16,7 +15,6 @@ export default function RegistrationSuccess({
     name,
     email,
     referenceId,
-    mock,
     onRegisterAnother,
 }: RegistrationSuccessProps) {
     const headingRef = useRef<HTMLHeadingElement>(null);
@@ -24,34 +22,6 @@ export default function RegistrationSuccess({
     useEffect(() => {
         headingRef.current?.focus();
     }, []);
-
-    const steps = [
-        {
-            icon: <Mail className="h-6 w-6 text-[#4ceaee]" aria-hidden="true" />,
-            title: "Confirmation email",
-            text: (
-                <>
-                    You will receive a confirmation email at <strong className="text-white">{email}</strong> with
-                    a summary of your registration. Check your spam folder if it does not arrive within a day.
-                </>
-            ),
-        },
-        {
-            icon: <Smartphone className="h-6 w-6 text-[#4ceaee]" aria-hidden="true" />,
-            title: "Install the Sangam app",
-            text: "You will receive a link to the Sangam app, which has the schedule, venue navigation, food and live scores.",
-        },
-        {
-            icon: <QrCode className="h-6 w-6 text-[#4ceaee]" aria-hidden="true" />,
-            title: "Your QR ID",
-            text: "You will receive your personal QR ID through the Sangam app. Show it at the venue for entry, meals and event check-in.",
-        },
-        {
-            icon: <CalendarDays className="h-6 w-6 text-[#4ceaee]" aria-hidden="true" />,
-            title: "Accessibility follow-up",
-            text: "If you asked for accessibility support, the Office of Accessible Education (OAE) team will contact you before the fest to confirm the arrangements.",
-        },
-    ];
 
     return (
         <section aria-labelledby="success-heading" className="text-center">
@@ -70,34 +40,50 @@ export default function RegistrationSuccess({
             <p className="mt-4 inline-block rounded-full border border-white/20 bg-white/5 px-5 py-2 text-base text-gray-200">
                 Reference: <span className="font-mono font-bold text-white">{referenceId}</span>
             </p>
-            {mock && (
-                <p className="mx-auto mt-3 max-w-xl text-sm text-yellow-200">
-                    Preview mode: the registration server is not connected yet, so this registration was not saved.
-                </p>
-            )}
+            <p className="mx-auto mt-6 max-w-xl text-base text-gray-200">
+                Registration received. Reference: {referenceId}. Sign in with Google using the email entered on this
+                form ({email}) to view your registration. Your digital Sangam ID and QR will be available after an
+                administrator marks you eligible.
+            </p>
 
-            <h3 className="mt-12 mb-6 font-ethnocentric text-lg tracking-wide text-white">What happens next</h3>
-            <ol className="mx-auto grid max-w-3xl gap-4 text-left sm:grid-cols-2">
-                {steps.map((s, i) => (
-                    <li key={s.title} className="flex gap-4 rounded-xl border border-white/10 bg-black/40 p-5">
-                        <span className="shrink-0">{s.icon}</span>
-                        <span>
-                            <span className="block font-semibold text-white">
-                                <span className="sr-only">Step {i + 1}: </span>
-                                {s.title}
-                            </span>
-                            <span className="mt-1 block text-sm leading-relaxed text-gray-300">{s.text}</span>
+            <ol className="mx-auto mt-10 grid max-w-3xl gap-4 text-left sm:grid-cols-2">
+                <li className="flex gap-4 rounded-xl border border-white/10 bg-black/40 p-5">
+                    <LogIn className="h-6 w-6 shrink-0 text-[#4ceaee]" aria-hidden="true" />
+                    <span>
+                        <span className="block font-semibold text-white">Sign in with Google</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-gray-300">
+                            Use the same email you entered on this form. That links this registration to your account.
                         </span>
-                    </li>
-                ))}
+                    </span>
+                </li>
+                <li className="flex gap-4 rounded-xl border border-white/10 bg-black/40 p-5">
+                    <QrCode className="h-6 w-6 shrink-0 text-[#4ceaee]" aria-hidden="true" />
+                    <span>
+                        <span className="block font-semibold text-white">Sangam ID and QR</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-gray-300">
+                            After eligibility is recorded, your athlete portal shows your Sangam ID status and static QR
+                            credential.
+                        </span>
+                    </span>
+                </li>
+                <li className="flex gap-4 rounded-xl border border-white/10 bg-black/40 p-5 sm:col-span-2">
+                    <ShieldCheck className="h-6 w-6 shrink-0 text-[#4ceaee]" aria-hidden="true" />
+                    <span>
+                        <span className="block font-semibold text-white">Accessibility follow-up</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-gray-300">
+                            If you asked for accessibility support, the Office of Accessible Education (OAE) team may
+                            contact you before the fest to confirm the arrangements.
+                        </span>
+                    </span>
+                </li>
             </ol>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link
-                    href="/events"
+                    href="/sign-in"
                     className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#4ceaee] px-6 py-3 font-bold text-black hover:bg-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
-                    Explore events
+                    Sign in with Google
                 </Link>
                 <button
                     type="button"

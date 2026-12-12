@@ -62,7 +62,7 @@ export default function ContactForm() {
     const [showErrors, setShowErrors] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
-    const [sent, setSent] = useState<{ id: string; mock?: boolean } | null>(null);
+    const [sent, setSent] = useState<{ id: string } | null>(null);
 
     const summaryRef = useRef<HTMLDivElement>(null);
     const resultRef = useRef<HTMLDivElement>(null);
@@ -106,7 +106,7 @@ export default function ContactForm() {
                 message: form.message.trim(),
                 preferredContactMode: form.mode as ContactMode,
             });
-            setSent({ id: res.id, mock: res.mock });
+            setSent({ id: res.id });
         } catch (err) {
             setSubmitError(
                 err instanceof Error && err.message
@@ -136,11 +136,6 @@ export default function ContactForm() {
                 <p className="mt-2 text-sm text-gray-300">
                     Reference: <span className="font-mono text-white">{sent.id}</span>
                 </p>
-                {sent.mock && (
-                    <p className="mt-3 text-sm text-yellow-200">
-                        Preview mode: the server is not connected yet, so this message was not delivered.
-                    </p>
-                )}
                 <button
                     type="button"
                     onClick={() => {

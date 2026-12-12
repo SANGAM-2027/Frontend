@@ -2,17 +2,9 @@ import type { Metadata } from "next";
 import { Atkinson_Hyperlegible, Geist, Geist_Mono } from "next/font/google";
 import localFont from 'next/font/local'
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import SportsLoader from "@/components/ui/Loader";
-import AccessibilityToolbar from "@/components/AccessibilityToolbar";
-import MotionPreferences from "@/components/a11y/MotionPreferences";
+import SiteChrome from "@/components/SiteChrome";
 import { A11Y_INIT_SCRIPT } from "@/components/a11y/constants";
 import { SANGAM_LOGO, SITE_URL } from "@/components/brand";
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from "@vercel/speed-insights/next"
-
-
-import Footer from "@/components/Footer";
 
 
 const ethnocentric = localFont({
@@ -78,17 +70,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <MotionPreferences>
-          <SportsLoader />
-          <Navbar />
-          <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
-            {children}
-          </main>
-          <Footer />
-          <AccessibilityToolbar />
-        </MotionPreferences>
-        <Analytics />
-        <SpeedInsights />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

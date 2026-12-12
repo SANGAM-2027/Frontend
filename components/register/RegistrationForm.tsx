@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Loader2, Plus, Trash2, AlertCircle } from "lucide-react";
-import { submitRegistration } from "@/lib/api";
+import { ApiError, newIdempotencyKey, submitRegistration } from "@/lib/api";
 import {
     Checkbox,
     CheckboxGroup,
@@ -40,7 +40,7 @@ import {
 const EVENTS = FALLBACK_EVENTS;
 const EVENT_IDS = EVENTS.map((e) => e.id);
 
-type SubmitResult = { id: string; mock?: boolean; name: string; email: string };
+type SubmitResult = { id: string; name: string; email: string };
 
 export default function RegistrationForm() {
     const [form, setForm] = useState<FormState>(initialState);
@@ -56,6 +56,7 @@ export default function RegistrationForm() {
     const submitErrorRef = useRef<HTMLDivElement>(null);
     /** Element to focus after the next render: "summary", "heading", "submit-error" or an element id. */
     const pendingFocus = useRef<string | null>(null);
+    const idempotencyKey = useRef<string | null>(null);
 
     const steps = useMemo(
         () => STEPS.filter((s) => s.id !== "events" || choosesEvents(form.registrationType)),
@@ -141,16 +142,24 @@ export default function RegistrationForm() {
         }
         setSubmitting(true);
         setSubmitError(null);
+        if (!idempotencyKey.current) idempotencyKey.current = newIdempotencyKey();
         try {
-            const res = await submitRegistration(toPayload(form));
-            setResult({ id: res.id, mock: res.mock, name: form.fullName.trim(), email: form.email.trim() });
+            const res = await submitRegistration(toPayload(form), idempotencyKey.current);
+            idempotencyKey.current = null;
+            setResult({ id: res.id, name: form.fullName.trim(), email: form.email.trim() });
             window.scrollTo({ top: 0 });
         } catch (err) {
-            setSubmitError(
-                err instanceof Error && err.message
-                    ? `We could not submit your registration: ${err.message}. Please try again.`
-                    : "We could not submit your registration. Please check your connection and try again.",
-            );
+            if (err instanceof ApiError && err.status === 422) {
+                setSubmitError(err.message);
+            } else if (err instanceof ApiError && err.status === 429) {
+                setSubmitError(err.message);
+            } else {
+                setSubmitError(
+                    err instanceof Error && err.message
+                        ? `We could not submit your registration: ${err.message}`
+                        : "We could not submit your registration. Please check your connection and try again.",
+                );
+            }
             pendingFocus.current = "submit-error";
         } finally {
             setSubmitting(false);
@@ -162,6 +171,7 @@ export default function RegistrationForm() {
         setResult(null);
         setStepIndex(0);
         setShowErrors(false);
+        idempotencyKey.current = null;
         pendingFocus.current = "heading";
     }
 
@@ -171,7 +181,6 @@ export default function RegistrationForm() {
                 name={result.name}
                 email={result.email}
                 referenceId={result.id}
-                mock={result.mock}
                 onRegisterAnother={reset}
             />
         );
@@ -245,7 +254,7 @@ export default function RegistrationForm() {
                                 value={form.email}
                                 onChange={(v) => update("email", v)}
                                 error={errors[F.email]}
-                                hint="We will send your confirmation here."
+                                hint="Use this email later to sign in with Google and view your registration."
                             />
                             <TextField
                                 id={F.phone}

@@ -54,8 +54,15 @@ The site aims for WCAG 2.1 AA.
 
 ## Backend
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_URL`. When it is empty, both forms return a mock
-success and log a warning in the browser console. Request payloads are defined in `lib/api.ts`.
+The website calls the NestJS API with `credentials: "include"` so the `sangam_session` cookie is sent.
+
+Copy `.env.example` to `.env.local` and set:
+
+- `NEXT_PUBLIC_API_URL` (or `NEXT_PUBLIC_API_BASE_URL` / `VITE_API_BASE_URL`) to the API origin. Local default is `http://localhost:3001`, matching the backend `PORT`.
+- `NEXT_PUBLIC_EDITION_ID` for the public schedule and leaderboard pages.
+- `NEXT_PUBLIC_GOOGLE_CLIENT_ID` when Google Sign-In is configured.
+
+Registration posts to `POST /registrations` with an `Idempotency-Key`. A missing API or a failed request never returns mock success. Local development login is available on `/sign-in` when `NODE_ENV` is not `production`.
 
 ## Content
 

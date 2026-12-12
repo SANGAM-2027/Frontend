@@ -8,12 +8,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import SafeImage from "@/components/SafeImage";
 import SangamWordmark from "@/components/SangamWordmark";
 import { IITD_LOGO, SANGAM_LOGO } from "@/components/brand";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { homePathFor } from "@/lib/auth";
 
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const pathname = usePathname();
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const drawerRef = useRef<HTMLElement>(null);
+    const { account, loading } = useAuth();
+    const accountHref = account ? homePathFor(account) : "/sign-in";
+    const accountLabel = account ? "ACCOUNT" : "SIGN IN";
 
     // Close the mobile menu on Escape and return focus to the hamburger;
     // move focus to the first link when it opens.
@@ -181,8 +186,14 @@ export default function Navbar() {
                     </div>
                 </motion.nav>
 
-                {/* Right Spacer - Desktop Only */}
-                <div className="nav-wide hidden lg:block w-12 h-12" aria-hidden="true"></div>
+                <div className="nav-wide hidden lg:flex items-center">
+                    <Link
+                        href={accountHref}
+                        className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-4 text-sm tracking-wide text-white hover:border-[#4ceaee] hover:text-[#4ceaee]"
+                    >
+                        {loading ? "…" : accountLabel}
+                    </Link>
+                </div>
             </header>
 
             {/* Mobile Menu Overlay */}
@@ -226,6 +237,27 @@ export default function Navbar() {
                                     </Link>
                                 )
                             })}
+                            <Link
+                                href="/schedule"
+                                className="text-lg font-medium font-ethnocentric text-white/80 hover:text-white transition-colors tracking-widest border-b border-white/10 pb-4"
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                SCHEDULE
+                            </Link>
+                            <Link
+                                href="/leaderboards"
+                                className="text-lg font-medium font-ethnocentric text-white/80 hover:text-white transition-colors tracking-widest border-b border-white/10 pb-4"
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                LEADERBOARDS
+                            </Link>
+                            <Link
+                                href={accountHref}
+                                className="text-lg font-medium font-ethnocentric text-white/80 hover:text-white transition-colors tracking-widest border-b border-white/10 pb-4"
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                {accountLabel}
+                            </Link>
                         </motion.nav>
                     </>
                 )}

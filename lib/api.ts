@@ -1,10 +1,11 @@
 /**
  * Client-side API helpers for the Sangam website.
  *
- * The backend (NestJS + Postgres on Neon) is not live yet. When
- * NEXT_PUBLIC_API_URL is set, these helpers POST to it; otherwise they log a
- * warning and resolve with a mock success so the UI can be built and tested.
+ * Calls the NestJS API with session cookies (`credentials: "include"`).
+ * Missing configuration or a failed request never returns mock success.
  */
+
+import { requireApiBaseUrl } from "@/lib/api-config";
 
 export type RegistrationType =
     | "individual"
@@ -86,9 +87,8 @@ export interface RegistrationPayload {
 
 export interface RegistrationResponse {
     ok: true;
-    /** Registration reference id from the backend (mocked when no backend). */
+    /** Registration reference id from the backend. */
     id: string;
-    mock?: boolean;
 }
 
 export type ContactMode = "email" | "phone" | "whatsapp" | "sign-language-video";
@@ -105,68 +105,196 @@ export interface ContactPayload {
 export interface ContactResponse {
     ok: true;
     id: string;
-    mock?: boolean;
+}
+
+export interface FieldProblem {
+    field: string;
+    code: string;
+    message: string;
 }
 
 export class ApiError extends Error {
     status: number;
-    constructor(message: string, status: number) {
+    code?: string;
+    retryAfterSeconds?: number;
+    retryable: boolean;
+    errors: FieldProblem[];
+
+    constructor(
+        message: string,
+        status: number,
+        extras?: {
+            code?: string;
+            retryAfterSeconds?: number;
+            retryable?: boolean;
+            errors?: FieldProblem[];
+        },
+    ) {
         super(message);
         this.name = "ApiError";
         this.status = status;
+        this.code = extras?.code;
+        this.retryAfterSeconds = extras?.retryAfterSeconds;
+        this.retryable = extras?.retryable ?? false;
+        this.errors = extras?.errors ?? [];
     }
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+const CSRF_COOKIE = "sangam_csrf";
 
-function mockId(prefix: string): string {
-    return `${prefix}-${Date.now().toString(36).toUpperCase()}`;
+export function newIdempotencyKey(): string {
+    return crypto.randomUUID();
 }
 
-async function postJson<T>(path: string, body: unknown): Promise<T> {
-    const res = await fetch(`${API_URL}${path}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(body),
-    });
-    if (!res.ok) {
-        let message = `Request failed (${res.status})`;
+export function readCsrfToken(): string | undefined {
+    if (typeof document === "undefined") return undefined;
+    for (const part of document.cookie.split(";")) {
+        const separator = part.indexOf("=");
+        if (separator === -1) continue;
+        const key = part.slice(0, separator).trim();
+        if (key !== CSRF_COOKIE) continue;
         try {
-            const data: unknown = await res.json();
-            if (data && typeof data === "object" && "message" in data) {
-                const m = (data as { message: unknown }).message;
-                message = Array.isArray(m) ? m.join(", ") : String(m);
-            }
+            return decodeURIComponent(part.slice(separator + 1).trim());
         } catch {
-            // ignore non-JSON error bodies
+            return undefined;
         }
-        throw new ApiError(message, res.status);
     }
-    return (await res.json()) as T;
+    return undefined;
+}
+
+function retryAfterSeconds(response: Response): number | undefined {
+    const raw = response.headers.get("Retry-After");
+    if (!raw) return undefined;
+    const seconds = Number(raw);
+    return Number.isFinite(seconds) && seconds >= 0 ? seconds : undefined;
+}
+
+function messageFromBody(data: unknown, fallback: string): {
+    message: string;
+    code?: string;
+    retryable?: boolean;
+    errors?: FieldProblem[];
+} {
+    if (!data || typeof data !== "object") return { message: fallback };
+    const body = data as Record<string, unknown>;
+    if (typeof body.detail === "string" && body.detail.trim()) {
+        return {
+            message: body.detail,
+            code: typeof body.code === "string" ? body.code : undefined,
+            retryable: body.retryable === true,
+            errors: Array.isArray(body.errors) ? (body.errors as FieldProblem[]) : undefined,
+        };
+    }
+    if ("message" in body) {
+        const value = body.message;
+        const message = Array.isArray(value) ? value.map(String).join(", ") : String(value);
+        return { message };
+    }
+    return { message: fallback };
+}
+
+export interface RequestOptions {
+    method?: string;
+    body?: unknown;
+    idempotencyKey?: string;
+    csrf?: boolean;
+    query?: Record<string, string | number | undefined | null>;
+}
+
+function withQuery(path: string, query?: RequestOptions["query"]): string {
+    if (!query) return path;
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(query)) {
+        if (value === undefined || value === null || value === "") continue;
+        params.set(key, String(value));
+    }
+    const encoded = params.toString();
+    return encoded ? `${path}?${encoded}` : path;
+}
+
+export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+    const base = requireApiBaseUrl();
+    const method = (options.method ?? "GET").toUpperCase();
+    const headers: Record<string, string> = { Accept: "application/json" };
+    if (options.body !== undefined) headers["Content-Type"] = "application/json";
+    if (options.idempotencyKey) headers["Idempotency-Key"] = options.idempotencyKey;
+    const needsCsrf = options.csrf ?? !["GET", "HEAD"].includes(method);
+    if (needsCsrf) {
+        const csrf = readCsrfToken();
+        if (csrf) headers["X-CSRF-Token"] = csrf;
+    }
+
+    let response: Response;
+    try {
+        response = await fetch(`${base}${withQuery(path, options.query)}`, {
+            method,
+            headers,
+            credentials: "include",
+            cache: "no-store",
+            body: options.body === undefined ? undefined : JSON.stringify(options.body),
+        });
+    } catch {
+        throw new ApiError("The server could not be reached. Check your connection and try again.", 0, {
+            retryable: true,
+        });
+    }
+
+    if (response.status === 204) return undefined as T;
+
+    let data: unknown = null;
+    const text = await response.text();
+    if (text) {
+        try {
+            data = JSON.parse(text) as unknown;
+        } catch {
+            data = null;
+        }
+    }
+
+    if (!response.ok) {
+        const parsed = messageFromBody(data, `Request failed (${response.status})`);
+        const wait = retryAfterSeconds(response);
+        let message = parsed.message;
+        if (response.status === 429) {
+            message = wait
+                ? `${parsed.message} Try again in ${wait} second${wait === 1 ? "" : "s"}.`
+                : parsed.message;
+        }
+        throw new ApiError(message, response.status, {
+            code: parsed.code,
+            retryAfterSeconds: wait,
+            retryable: parsed.retryable ?? (response.status === 429 || response.status >= 500),
+            errors: parsed.errors,
+        });
+    }
+
+    return data as T;
 }
 
 export async function submitRegistration(
     data: RegistrationPayload,
+    idempotencyKey: string,
 ): Promise<RegistrationResponse> {
-    if (!API_URL) {
-        console.warn(
-            "[sangam] NEXT_PUBLIC_API_URL is not set; registration was not sent. Returning a mock success.",
-            data,
-        );
-        await new Promise((r) => setTimeout(r, 600));
-        return { ok: true, id: mockId("SANGAM"), mock: true };
+    const result = await apiRequest<RegistrationResponse>("/registrations", {
+        method: "POST",
+        body: data,
+        idempotencyKey,
+        csrf: false,
+    });
+    if (!result || result.ok !== true || typeof result.id !== "string" || !result.id) {
+        throw new ApiError("Registration is temporarily unavailable.", 503, { retryable: true });
     }
-    return postJson<RegistrationResponse>("/registrations", data);
+    return { ok: true, id: result.id };
 }
 
 export async function submitContact(data: ContactPayload): Promise<ContactResponse> {
-    if (!API_URL) {
-        console.warn(
-            "[sangam] NEXT_PUBLIC_API_URL is not set; contact message was not sent. Returning a mock success.",
-            data,
-        );
-        await new Promise((r) => setTimeout(r, 600));
-        return { ok: true, id: mockId("MSG"), mock: true };
+    const result = await apiRequest<ContactResponse>("/contact", {
+        method: "POST",
+        body: data,
+        csrf: false,
+    });
+    if (!result || result.ok !== true || typeof result.id !== "string" || !result.id) {
+        throw new ApiError("The contact form is temporarily unavailable.", 503, { retryable: true });
     }
-    return postJson<ContactResponse>("/contact", data);
+    return { ok: true, id: result.id };
 }
