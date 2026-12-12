@@ -21,57 +21,73 @@ function AthletePortal() {
     const { account } = useAuth();
     const links = account?.participantLinks ?? [];
     const [participantId, setParticipantId] = useState(links[0]?.participantId ?? "");
-    const [status, setStatus] = useState("Checking eligibility…");
-    const [sangamHint, setSangamHint] = useState("Assigned after an administrator marks you eligible.");
-    const [error, setError] = useState<string | null>(null);
+    // Tagged with the participant it was loaded for, so a stale result is never shown for another profile.
+    const [lookup, setLookup] = useState<{
+        participantId: string;
+        status: string;
+        sangamHint?: string;
+        error?: string;
+    } | null>(null);
 
     const selected = links.find((link) => link.participantId === participantId) ?? links[0];
+    const selectedId = selected?.participantId;
+    const current = lookup && lookup.participantId === selectedId ? lookup : null;
+    const status = !selected
+        ? "No linked registration yet. Sign in with the email used on the registration form."
+        : (current?.status ?? "Checking eligibility…");
+    const sangamHint = current?.sangamHint ?? "Assigned after an administrator marks you eligible.";
+    const error = current?.error ?? null;
 
     useEffect(() => {
-        if (!selected) {
-            setStatus("No linked registration yet. Sign in with the email used on the registration form.");
-            return;
-        }
+        if (!selectedId) return;
         let cancelled = false;
-        setError(null);
-        setStatus("Checking eligibility…");
-        const query = links.length > 1 ? { participantId: selected.participantId } : undefined;
+        const settle = (next: { status: string; sangamHint?: string; error?: string }) => {
+            if (!cancelled) setLookup({ participantId: selectedId, ...next });
+        };
+        const query = links.length > 1 ? { participantId: selectedId } : undefined;
         void fetchCurrentQr(query)
             .then(async () => {
                 if (cancelled) return;
-                setStatus("Eligible. Your QR credential is active.");
+                const eligible = "Eligible. Your QR credential is active.";
+                settle({ status: eligible });
                 try {
                     const idBody = await apiRequest<{ data?: { sangamId?: string | null } }>("/api/v1/participants/me/id", {
                         query,
                     });
-                    if (!cancelled && idBody.data?.sangamId) {
-                        setSangamHint(idBody.data.sangamId);
+                    if (idBody.data?.sangamId) {
+                        settle({ status: eligible, sangamHint: idBody.data.sangamId });
                         return;
                     }
                 } catch {
                     // The current backend issues the ID at eligibility; this self-read may be absent.
                 }
-                if (!cancelled) {
-                    setSangamHint("Assigned. Open the QR page for your credential. Ask the help desk if you need the printed SGM-2026-XXXX ID.");
-                }
+                settle({
+                    status: eligible,
+                    sangamHint:
+                        "Assigned. Open the QR page for your credential. Ask the help desk if you need the printed SGM-2026-XXXX ID.",
+                });
             })
             .catch((err: unknown) => {
-                if (cancelled) return;
                 if (err instanceof ApiError && err.code === "NOT_ELIGIBLE") {
-                    setStatus("Registration received. Eligibility is still pending.");
-                    setSangamHint("A Sangam ID is issued only after an administrator marks you eligible.");
+                    settle({
+                        status: "Registration received. Eligibility is still pending.",
+                        sangamHint: "A Sangam ID is issued only after an administrator marks you eligible.",
+                    });
                     return;
                 }
                 if (err instanceof ApiError && err.code === "PARTICIPANT_LINK_REQUIRED") {
-                    setStatus("This account is not linked to a participant registration.");
+                    settle({ status: "This account is not linked to a participant registration." });
                     return;
                 }
-                setError(err instanceof Error ? err.message : "Could not load your registration status.");
+                settle({
+                    status: "Checking eligibility…",
+                    error: err instanceof Error ? err.message : "Could not load your registration status.",
+                });
             });
         return () => {
             cancelled = true;
         };
-    }, [links.length, selected]);
+    }, [links.length, selectedId]);
 
     return (
         <>

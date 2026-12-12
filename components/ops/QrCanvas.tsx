@@ -10,9 +10,9 @@ export default function QrCanvas({ payload }: { payload: string }) {
         const canvas = canvasRef.current;
         if (!canvas) return;
 
-        void import("qrcode").then((QRCode) => {
-            if (cancelled || !canvasRef.current) return;
-            return QRCode.toCanvas(canvasRef.current, payload, {
+            void import("qrcode").then((QRCode) => {
+            if (cancelled) return;
+            return QRCode.toCanvas(canvas, payload, {
                 width: 280,
                 margin: 2,
                 color: { dark: "#000000", light: "#ffffff" },
@@ -22,10 +22,7 @@ export default function QrCanvas({ payload }: { payload: string }) {
 
         return () => {
             cancelled = true;
-            const current = canvasRef.current;
-            if (!current) return;
-            const context = current.getContext("2d");
-            context?.clearRect(0, 0, current.width, current.height);
+            canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
         };
     }, [payload]);
 

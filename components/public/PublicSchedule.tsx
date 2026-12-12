@@ -11,27 +11,34 @@ function formatWhen(value: string | null): string {
 
 export default function PublicSchedule() {
     const { editionId, setEditionId } = useEditionId();
-    const [schedules, setSchedules] = useState<ScheduleItem[]>([]);
-    const [fixtures, setFixtures] = useState<FixtureItem[]>([]);
-    const [error, setError] = useState<string | null>(null);
-    const [loading, setLoading] = useState(false);
+    // Tagged with the edition it was loaded for; a different edition counts as still loading.
+    const [loaded, setLoaded] = useState<{
+        editionId: string;
+        schedules: ScheduleItem[];
+        fixtures: FixtureItem[];
+        error: string | null;
+    } | null>(null);
+    const current = editionId && loaded?.editionId === editionId ? loaded : null;
+    const loading = !!editionId && !current;
+    const schedules = current?.schedules ?? [];
+    const fixtures = current?.fixtures ?? [];
+    const error = current?.error ?? null;
 
     useEffect(() => {
         if (!editionId) return;
         let cancelled = false;
-        setLoading(true);
-        setError(null);
         void Promise.all([fetchPublicSchedules(editionId), fetchPublicFixtures(editionId)])
             .then(([nextSchedules, nextFixtures]) => {
-                if (cancelled) return;
-                setSchedules(nextSchedules);
-                setFixtures(nextFixtures);
+                if (!cancelled) setLoaded({ editionId, schedules: nextSchedules, fixtures: nextFixtures, error: null });
             })
             .catch((err: unknown) => {
-                if (!cancelled) setError(err instanceof Error ? err.message : "Could not load the schedule.");
-            })
-            .finally(() => {
-                if (!cancelled) setLoading(false);
+                if (cancelled) return;
+                setLoaded({
+                    editionId,
+                    schedules: [],
+                    fixtures: [],
+                    error: err instanceof Error ? err.message : "Could not load the schedule.",
+                });
             });
         return () => {
             cancelled = true;

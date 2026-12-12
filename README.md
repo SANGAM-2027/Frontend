@@ -30,6 +30,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run lint
 npx tsc --noEmit
+npm test         # Vitest unit tests
 npm run build
 ```
 

@@ -275,20 +275,6 @@ export async function listOrganizerFixtures(editionId: string, eventId?: string)
     return result.data.fixtures;
 }
 
-export async function listOwnAssignments() {
-    return apiRequest<{
-        data: {
-            assignmentId: string;
-            editionId: string;
-            assignmentType: string;
-            startsAt: string | null;
-            endsAt: string | null;
-            mealService: { id: string; displayName?: string; mealPeriod?: string } | null;
-            station: { id: string; displayName: string } | null;
-        }[];
-    }>("/api/v1/volunteers/me/assignments");
-}
-
 export async function inviteStaff(body: {
     email: string;
     role: "organizer" | "volunteer";

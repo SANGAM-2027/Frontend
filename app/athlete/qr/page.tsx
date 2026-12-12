@@ -21,29 +21,37 @@ function QrScreen() {
     const searchParams = useSearchParams();
     const participantId = searchParams.get("participantId") ?? undefined;
     const editionId = searchParams.get("editionId") ?? undefined;
-    const [credential, setCredential] = useState<CurrentQrCredential | null>(null);
-    const [error, setError] = useState<string | null>(null);
+    const requestKey = `${participantId ?? ""}|${editionId ?? ""}`;
+    // Tagged with the request it answers, so changing the query never shows the previous code.
+    const [loaded, setLoaded] = useState<{
+        key: string;
+        credential: CurrentQrCredential | null;
+        error: string | null;
+    } | null>(null);
+    const current = loaded?.key === requestKey ? loaded : null;
+    const credential = current?.credential ?? null;
+    const error = current?.error ?? null;
 
     useEffect(() => {
         let cancelled = false;
-        setCredential(null);
-        setError(null);
         void fetchCurrentQr({ participantId, editionId })
             .then((value) => {
-                if (!cancelled) setCredential(value);
+                if (!cancelled) setLoaded({ key: requestKey, credential: value, error: null });
             })
             .catch((err: unknown) => {
                 if (cancelled) return;
-                if (err instanceof ApiError && err.code === "NOT_ELIGIBLE") {
-                    setError("Your QR code will be available after an administrator marks you eligible.");
-                    return;
-                }
-                setError(err instanceof Error ? err.message : "Could not load the QR credential.");
+                const message =
+                    err instanceof ApiError && err.code === "NOT_ELIGIBLE"
+                        ? "Your QR code will be available after an administrator marks you eligible."
+                        : err instanceof Error
+                          ? err.message
+                          : "Could not load the QR credential.";
+                setLoaded({ key: requestKey, credential: null, error: message });
             });
         return () => {
             cancelled = true;
         };
-    }, [editionId, participantId]);
+    }, [editionId, participantId, requestKey]);
 
     return (
         <OpsPanel title="Static QR">
