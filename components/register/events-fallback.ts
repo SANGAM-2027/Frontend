@@ -19,3 +19,16 @@ export const FALLBACK_EVENTS: RegisterEventOption[] = currentEvents.map((e) => (
     note: classesSummary(e) || undefined,
     team: e.teamEvent || undefined,
 }));
+
+/**
+ * The options the form offers: only events the API reports as published, in the site's
+ * order and with the site's notes. A published event the site does not describe keeps its API name.
+ */
+export function publishedEventOptions(published: { key: string; displayName: string }[]): RegisterEventOption[] {
+    const keys = new Set(published.map((event) => event.key));
+    const known = FALLBACK_EVENTS.filter((option) => keys.has(option.id));
+    const extra = published
+        .filter((event) => !FALLBACK_EVENTS.some((option) => option.id === event.key))
+        .map((event) => ({ id: event.key, name: event.displayName }));
+    return [...known, ...extra];
+}

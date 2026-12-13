@@ -7,6 +7,7 @@ import { PrimaryButton, SecondaryButton, SelectField, TextField } from "@/compon
 import { editionIdsFor } from "@/lib/auth";
 import type { FixtureItem, ScheduleItem } from "@/lib/competition";
 import {
+    createAssignment,
     createFixture,
     createMealService,
     createSchedule,
@@ -14,8 +15,11 @@ import {
     createVenue,
     inviteStaff,
     issueEntitlements,
+    listMealServices,
     listOrganizerFixtures,
     listOrganizerSchedules,
+    listStations,
+    listVolunteers,
     publishSchedule,
     readEdition,
     recordResult,
@@ -24,6 +28,8 @@ import {
     updateMealService,
     type Edition,
     type MealService,
+    type Station,
+    type VolunteerListItem,
 } from "@/lib/staff";
 
 export default function OrganizerPage() {
@@ -49,6 +55,12 @@ function OrganizerConsole() {
     const [mealPeriod, setMealPeriod] = useState<"breakfast" | "lunch" | "dinner">("lunch");
     const [serviceDate, setServiceDate] = useState("");
     const [serviceKey, setServiceKey] = useState("lunch-day-1");
+    const [stationName, setStationName] = useState("Counter 1");
+    const [stationCode, setStationCode] = useState("C-1");
+    const [stations, setStations] = useState<Station[]>([]);
+    const [volunteers, setVolunteers] = useState<VolunteerListItem[]>([]);
+    const [volunteerId, setVolunteerId] = useState("");
+    const [assignmentStationId, setAssignmentStationId] = useState("");
     const [schedules, setSchedules] = useState<ScheduleItem[]>([]);
     const [fixtures, setFixtures] = useState<FixtureItem[]>([]);
     const [eventId, setEventId] = useState("");
@@ -71,6 +83,26 @@ function OrganizerConsole() {
     useEffect(() => {
         if (!editionId && editionChoices[0]) setEditionId(editionChoices[0]);
     }, [editionChoices, editionId]);
+
+    useEffect(() => {
+        if (!editionId) return;
+        let cancelled = false;
+        (async () => {
+            try {
+                const nextMeals = await listMealServices(editionId);
+                const nextStations = (await Promise.all(nextMeals.map((meal) => listStations(meal.mealServiceId)))).flat();
+                if (cancelled) return;
+                setMeals(nextMeals);
+                setStations(nextStations);
+                setAssignmentStationId(nextStations.find((station) => station.status === "active")?.stationId ?? "");
+            } catch (err) {
+                if (!cancelled) setError(err instanceof Error ? err.message : "Meal services could not be loaded.");
+            }
+        })();
+        return () => {
+            cancelled = true;
+        };
+    }, [editionId]);
 
     async function run(action: () => Promise<void>) {
         setBusy(true);
@@ -223,6 +255,8 @@ function OrganizerConsole() {
                         ]}
                     />
                     <TextField id="service-date" label="Service date" value={serviceDate} onChange={setServiceDate} hint="YYYY-MM-DD" />
+                    <TextField id="station-name" label="Counter name" value={stationName} onChange={setStationName} />
+                    <TextField id="station-code" label="Counter code" value={stationCode} onChange={setStationCode} />
                 </div>
                 <div className="mt-4">
                     <PrimaryButton
@@ -278,15 +312,17 @@ function OrganizerConsole() {
                                 </SecondaryButton>
                                 <SecondaryButton
                                     type="button"
-                                    disabled={busy}
+                                    disabled={busy || !stationName || !stationCode}
                                     onClick={() =>
                                         void run(async () => {
-                                            await createStation(meal.mealServiceId, { stationCode: "A-1", displayName: "Counter A" });
-                                            setStatus("Station Counter A created.");
+                                            const created = await createStation(meal.mealServiceId, { stationCode, displayName: stationName });
+                                            setStations((current) => [...current, created]);
+                                            setAssignmentStationId(created.stationId);
+                                            setStatus(`${created.displayName} created.`);
                                         })
                                     }
                                 >
-                                    Add counter A
+                                    Add counter
                                 </SecondaryButton>
                                 <PrimaryButton
                                     type="button"
@@ -451,6 +487,86 @@ function OrganizerConsole() {
                     </PrimaryButton>
                 </div>
                 {inviteLink && <p className="mt-4 break-all font-mono text-sm">{inviteLink}</p>}
+            </OpsPanel>
+
+            <OpsPanel title="Volunteer assignments">
+                <p className="text-sm text-gray-300">Volunteers appear here after they accept their invitation.</p>
+                <div className="mt-4">
+                    <SecondaryButton
+                        type="button"
+                        disabled={busy || !editionId}
+                        onClick={() =>
+                            void run(async () => {
+                                const rows = await listVolunteers(editionId);
+                                setVolunteers(rows);
+                                setVolunteerId((current) => current || rows[0]?.volunteerId || "");
+                                setStatus(`${rows.length} volunteer${rows.length === 1 ? "" : "s"} loaded.`);
+                            })
+                        }
+                    >
+                        Load volunteers
+                    </SecondaryButton>
+                </div>
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                    <SelectField
+                        id="assignment-volunteer"
+                        label="Volunteer"
+                        value={volunteerId}
+                        onChange={setVolunteerId}
+                        options={volunteers.map((row) => ({
+                            value: row.volunteerId,
+                            label: `${row.displayName} (${row.activeAssignmentCount} active)`,
+                        }))}
+                    />
+                    <SelectField
+                        id="assignment-station"
+                        label="Meal counter"
+                        value={assignmentStationId}
+                        onChange={setAssignmentStationId}
+                        options={stations.filter((station) => station.status === "active").map((station) => {
+                            const meal = meals.find((item) => item.mealServiceId === station.mealServiceId);
+                            return {
+                                value: station.stationId,
+                                label: meal ? `${station.displayName} · ${meal.mealPeriod} ${meal.serviceDate}` : station.displayName,
+                            };
+                        })}
+                    />
+                </div>
+                <div className="mt-4 flex flex-wrap gap-3">
+                    <PrimaryButton
+                        type="button"
+                        disabled={busy || !volunteerId || !assignmentStationId}
+                        onClick={() =>
+                            void run(async () => {
+                                const station = stations.find((item) => item.stationId === assignmentStationId);
+                                if (!station) return;
+                                await createAssignment(volunteerId, {
+                                    editionId,
+                                    assignmentType: "food_distribution",
+                                    mealServiceId: station.mealServiceId,
+                                    stationId: station.stationId,
+                                });
+                                setVolunteers(await listVolunteers(editionId));
+                                setStatus(`Volunteer assigned to ${station.displayName}.`);
+                            })
+                        }
+                    >
+                        Assign to counter
+                    </PrimaryButton>
+                    <SecondaryButton
+                        type="button"
+                        disabled={busy || !volunteerId}
+                        onClick={() =>
+                            void run(async () => {
+                                await createAssignment(volunteerId, { editionId, assignmentType: "identity_verify" });
+                                setVolunteers(await listVolunteers(editionId));
+                                setStatus("Volunteer assigned to identity checks.");
+                            })
+                        }
+                    >
+                        Assign identity checks
+                    </SecondaryButton>
+                </div>
             </OpsPanel>
         </>
     );

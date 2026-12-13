@@ -15,6 +15,7 @@ export function useEditionId(): { editionId: string; setEditionId: (value: strin
     return { editionId, setEditionId };
 }
 
+/** Only shown when the site has no configured edition, for example in a fresh local checkout. */
 export default function EditionPicker({
     editionId,
     onChange,
@@ -23,6 +24,7 @@ export default function EditionPicker({
     onChange: (value: string) => void;
 }) {
     const [draft, setDraft] = useState(editionId);
+    if (publicEditionId()) return null;
     return (
         <form
             className="mb-8 rounded-2xl border border-white/10 bg-black/50 p-5"

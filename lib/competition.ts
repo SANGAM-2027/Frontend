@@ -54,6 +54,30 @@ export interface RankedStanding {
     scoreDifference: number;
 }
 
+export interface PublishedEvent {
+    id: string;
+    editionId: string;
+    key: string;
+    sportKey: string;
+    displayName: string;
+    registrationOpensAt: string | null;
+    registrationClosesAt: string | null;
+}
+
+/** Published events only; the API never returns draft events. */
+export async function fetchPublishedEvents(editionId: string): Promise<PublishedEvent[]> {
+    const rows: PublishedEvent[] = [];
+    let cursor: string | null = null;
+    do {
+        const body: { data: PublishedEvent[]; page: { nextCursor: string | null } } = await apiRequest("/api/v1/events", {
+            query: { editionId, limit: 100, cursor },
+        });
+        rows.push(...body.data);
+        cursor = body.page.nextCursor;
+    } while (cursor);
+    return rows;
+}
+
 export async function fetchPublicSchedules(editionId: string, eventId?: string) {
     const body = await apiRequest<{ data: { editionId: string; schedules: ScheduleItem[] } }>(
         `/api/v1/editions/${editionId}/schedules`,

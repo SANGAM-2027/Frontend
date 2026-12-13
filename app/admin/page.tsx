@@ -103,12 +103,12 @@ function AdminConsole() {
                 expectedStatus: row.eligibility,
                 reasonCode: decision === "eligible" ? "admin_review" : "not_eligible",
             });
+            await loadQueue();
             setStatus(
                 result.data.sangamId
                     ? `${row.displayName} is ${result.data.eligibility}. Sangam ID ${result.data.sangamId}.`
                     : `${row.displayName} is ${result.data.eligibility}.`,
             );
-            await loadQueue();
         } catch (err) {
             setError(err instanceof Error ? err.message : "Could not record the eligibility decision.");
         } finally {

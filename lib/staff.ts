@@ -159,6 +159,33 @@ export async function createMealService(body: {
     return result.data;
 }
 
+export async function listMealServices(editionId: string): Promise<MealService[]> {
+    const rows: MealService[] = [];
+    let cursor: string | null = null;
+    do {
+        const result: { data: MealService[]; page: PageInfo } = await apiRequest("/api/v1/organizer/meal-services", {
+            query: { editionId, limit: 100, cursor },
+        });
+        rows.push(...result.data);
+        cursor = result.page.nextCursor;
+    } while (cursor);
+    return rows;
+}
+
+export async function listStations(mealServiceId: string): Promise<Station[]> {
+    const rows: Station[] = [];
+    let cursor: string | null = null;
+    do {
+        const result: { data: Station[]; page: PageInfo } = await apiRequest(
+            `/api/v1/organizer/meal-services/${mealServiceId}/stations`,
+            { query: { limit: 100, cursor } },
+        );
+        rows.push(...result.data);
+        cursor = result.page.nextCursor;
+    } while (cursor);
+    return rows;
+}
+
 export async function updateMealService(
     mealServiceId: string,
     status: "open" | "closed" | "cancelled",
@@ -273,6 +300,32 @@ export async function listOrganizerFixtures(editionId: string, eventId?: string)
         { query: { eventId } },
     );
     return result.data.fixtures;
+}
+
+export interface VolunteerListItem {
+    volunteerId: string;
+    displayName: string;
+    status: string;
+    activeAssignmentCount: number;
+}
+
+export async function listVolunteers(editionId: string): Promise<VolunteerListItem[]> {
+    const result = await apiRequest<{ data: VolunteerListItem[]; page: PageInfo }>("/api/v1/organizer/volunteers", {
+        query: { editionId, limit: 100 },
+    });
+    return result.data;
+}
+
+export async function createAssignment(
+    volunteerId: string,
+    body:
+        | { editionId: string; assignmentType: "food_distribution"; mealServiceId: string; stationId: string }
+        | { editionId: string; assignmentType: "identity_verify" },
+) {
+    return apiRequest<{ data: { assignmentId: string; assignmentType: string } }>(
+        `/api/v1/organizer/volunteers/${volunteerId}/assignments`,
+        { method: "POST", body },
+    );
 }
 
 export async function inviteStaff(body: {

@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Loader2, Plus, Trash2, AlertCircle } from "lucide-react";
 import { ApiError, newIdempotencyKey, submitRegistration } from "@/lib/api";
+import { publicEditionId } from "@/lib/api-config";
+import { fetchPublishedEvents } from "@/lib/competition";
 import {
     Checkbox,
     CheckboxGroup,
@@ -15,8 +17,7 @@ import {
 } from "./FormFields";
 import StepIndicator from "./StepIndicator";
 import RegistrationSuccess from "./RegistrationSuccess";
-// Event options come from lib/data/events (via events-fallback).
-import { FALLBACK_EVENTS } from "./events-fallback";
+import { publishedEventOptions, type RegisterEventOption } from "./events-fallback";
 import {
     ACCESSIBILITY_NEEDS,
     DISABILITY_CATEGORIES,
@@ -37,8 +38,7 @@ import {
     type MemberState,
 } from "./registration-model";
 
-const EVENTS = FALLBACK_EVENTS;
-const EVENT_IDS = EVENTS.map((e) => e.id);
+const EVENTS_UNAVAILABLE = "Events could not be loaded. Refresh the page, or contact the Sangam team if this continues.";
 
 type SubmitResult = { id: string; name: string; email: string };
 
@@ -50,6 +50,28 @@ export default function RegistrationForm() {
     const [submitError, setSubmitError] = useState<string | null>(null);
     const [result, setResult] = useState<SubmitResult | null>(null);
     const [announcement, setAnnouncement] = useState("");
+    // null while loading. Without a configured edition there is nothing to load.
+    const [events, setEvents] = useState<RegisterEventOption[] | null>(() => (publicEditionId() ? null : []));
+    const [eventsError, setEventsError] = useState<string | null>(() => (publicEditionId() ? null : EVENTS_UNAVAILABLE));
+    const eventIds = useMemo(() => (events ?? []).map((e) => e.id), [events]);
+
+    useEffect(() => {
+        const editionId = publicEditionId();
+        if (!editionId) return;
+        let cancelled = false;
+        fetchPublishedEvents(editionId)
+            .then((published) => {
+                if (!cancelled) setEvents(publishedEventOptions(published));
+            })
+            .catch(() => {
+                if (cancelled) return;
+                setEvents([]);
+                setEventsError(EVENTS_UNAVAILABLE);
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     const summaryRef = useRef<HTMLDivElement>(null);
     const headingRef = useRef<HTMLHeadingElement>(null);
@@ -69,7 +91,7 @@ export default function RegistrationForm() {
         () => (showErrors ? validateStep(step.id, form) : {}),
         [showErrors, step.id, form],
     );
-    const summary = useMemo(() => toSummary(errors, form, EVENT_IDS), [errors, form]);
+    const summary = useMemo(() => toSummary(errors, form, eventIds), [errors, form, eventIds]);
 
     useEffect(() => {
         const target = pendingFocus.current;
@@ -391,6 +413,23 @@ export default function RegistrationForm() {
 
                     {step.id === "events" && (
                         <>
+                            {events === null && (
+                                <p role="status" className="flex items-center gap-2 text-gray-200">
+                                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                                    Loading the events open for registration…
+                                </p>
+                            )}
+                            {eventsError && (
+                                <p role="alert" className="rounded-xl border-2 border-red-400 bg-red-950/60 p-4 text-white">
+                                    {eventsError}
+                                </p>
+                            )}
+                            {events !== null && !eventsError && events.length === 0 && (
+                                <p role="status" className="rounded-xl border border-white/15 bg-black/30 p-4 text-gray-200">
+                                    No events are open for registration yet. Please check back soon.
+                                </p>
+                            )}
+                            {events !== null && events.length > 0 && (
                             <CheckboxGroup
                                 id={F.events}
                                 legend={
@@ -401,7 +440,7 @@ export default function RegistrationForm() {
                                 optional={!athlete}
                                 hint="Select all that apply. The final event list and categories will be confirmed closer to the fest."
                                 columns={2}
-                                options={EVENTS.map((ev) => ({
+                                options={events.map((ev) => ({
                                     value: ev.id,
                                     label: ev.name,
                                     description:
@@ -412,6 +451,7 @@ export default function RegistrationForm() {
                                 onChange={(v) => update("events", v)}
                                 error={errors[F.events]}
                             />
+                            )}
 
                             {form.registrationType === "team" && (
                                 <fieldset className="space-y-6 rounded-xl border border-white/15 bg-black/30 p-5">
