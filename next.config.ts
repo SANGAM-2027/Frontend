@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 
 const apiUrl =
   process.env.NEXT_PUBLIC_API_URL ||
@@ -16,6 +16,19 @@ const nextConfig: NextConfig = {
   // The dev-only "N" badge sits bottom-left, on top of the accessibility button.
   devIndicators: false,
   images: { qualities: [75, 100] },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin-allow-popups",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
