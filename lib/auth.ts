@@ -1,4 +1,6 @@
-import { apiRequest } from "@/lib/api";
+import { apiRequest, setCsrfToken } from "@/lib/api";
+
+
 
 export type RoleKey = "participant" | "volunteer" | "organizer" | "system_administrator";
 
@@ -53,18 +55,21 @@ export function editionIdsFor(account: Account, role?: RoleKey): string[] {
 }
 
 export async function fetchAccount(): Promise<Account> {
-    const body = await apiRequest<{ data: Account }>("/api/v1/auth/me");
+    const body = await apiRequest<{ data: Account; csrfToken?: string }>("/api/v1/auth/me");
+    if (body.csrfToken) setCsrfToken(body.csrfToken);
     return body.data;
 }
 
 export async function signInWithGoogleToken(idToken: string, invitationToken?: string): Promise<Account> {
-    const body = await apiRequest<{ data: Account }>("/api/v1/auth/google", {
+    const body = await apiRequest<{ data: Account; csrfToken?: string }>("/api/v1/auth/google", {
         method: "POST",
         body: invitationToken ? { idToken, invitationToken } : { idToken },
         csrf: false,
     });
+    if (body.csrfToken) setCsrfToken(body.csrfToken);
     return body.data;
 }
+
 
 export async function claimBootstrap(idToken: string, bootstrapToken: string): Promise<Account> {
     const base = (await import("@/lib/api-config")).requireApiBaseUrl();

@@ -141,26 +141,48 @@ export class ApiError extends Error {
 }
 
 const CSRF_COOKIE = "sangam_csrf";
+let memoryCsrfToken: string | undefined;
+
+export function setCsrfToken(token: string | undefined): void {
+    memoryCsrfToken = token;
+    if (typeof window === "undefined") return;
+    try {
+        if (token) window.sessionStorage.setItem(CSRF_COOKIE, token);
+        else window.sessionStorage.removeItem(CSRF_COOKIE);
+    } catch {
+        // Ignore storage errors
+    }
+}
 
 export function newIdempotencyKey(): string {
     return crypto.randomUUID();
 }
 
 export function readCsrfToken(): string | undefined {
-    if (typeof document === "undefined") return undefined;
-    for (const part of document.cookie.split(";")) {
-        const separator = part.indexOf("=");
-        if (separator === -1) continue;
-        const key = part.slice(0, separator).trim();
-        if (key !== CSRF_COOKIE) continue;
+    if (typeof document !== "undefined" && typeof document.cookie === "string") {
+        for (const part of document.cookie.split(";")) {
+            const separator = part.indexOf("=");
+            if (separator === -1) continue;
+            const key = part.slice(0, separator).trim();
+            if (key !== CSRF_COOKIE) continue;
+            try {
+                return decodeURIComponent(part.slice(separator + 1).trim());
+            } catch {
+                return undefined;
+            }
+        }
+    }
+    if (memoryCsrfToken) return memoryCsrfToken;
+    if (typeof window !== "undefined") {
         try {
-            return decodeURIComponent(part.slice(separator + 1).trim());
+            return window.sessionStorage.getItem(CSRF_COOKIE) ?? undefined;
         } catch {
             return undefined;
         }
     }
     return undefined;
 }
+
 
 function retryAfterSeconds(response: Response): number | undefined {
     const raw = response.headers.get("Retry-After");
