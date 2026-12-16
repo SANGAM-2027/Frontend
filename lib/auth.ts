@@ -29,7 +29,12 @@ export interface CurrentQrCredential {
     status: "active";
     qrPayload: string;
     issuedAt: string;
+    displayName: string;
+    sangamId: string | null;
+    registrationReference: string | null;
+    events: string[];
 }
+
 
 export function roleKeys(account: Account | null): string[] {
     return account?.roles.map((role) => role.key) ?? [];
