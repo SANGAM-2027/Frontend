@@ -1,6 +1,5 @@
 // Registration event options, derived from the shared Sangam event list in
-// lib/data/events. Only events on the current list are offered; past-only
-// events (e.g. carrom, TODO(confirm) for 2027) are left out until confirmed.
+// lib/data/events. Only events on the current list are offered.
 
 import { currentEvents, classesSummary } from "@/lib/data";
 

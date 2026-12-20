@@ -1,7 +1,7 @@
 // Sangam events (para-sports). Sources are listed in docs/CONTENT.md.
-// Event list is based on SANGAM 2024–2026 coverage and the SANGAM 2026 stage backdrop
-// (Athletics, Cricket, Chess, Table Tennis, Badminton, Blind Cricket, Blind Chess, Basketball).
-// TODO(confirm): final event list, categories and formats for the upcoming edition.
+// SANGAM 27 event list, in display order. The ids are the backend event keys
+// (Backend src/editions/event-catalog.ts and migration 0006); keep the two in step.
+// TODO(confirm): categories and formats for the upcoming edition.
 
 /** Disability classes used for fair competition at SANGAM 2026. */
 export type DisabilityClass =
@@ -82,42 +82,22 @@ const VENUE_TBA = "IIT Delhi (venue TBA)";
 
 export const events: SangamEvent[] = [
   {
-    id: "athletics",
-    name: "Athletics",
+    id: "sprint",
+    name: "Sprint",
     category: "athletics",
     // TODO(confirm): only B1–B3 visual classes are confirmed by press; other classes are assumed.
     classes: ["visual-b1", "visual-b2", "visual-b3", "lower-limb", "upper-limb", "hearing"],
     eligibility:
       "Students with disabilities, grouped by classification. Visually impaired athletes compete in B1, B2 and B3 classes.",
-    // TODO(confirm): exact track/field events (2025 had 100 m and 400 m relay; 2026 had 100 m sprints and field events).
-    format: "100 m sprint, 4 × 100 m relay and field events, by category",
+    // TODO(confirm): distances (2026 had 100 m sprints).
+    format: "100 m sprint, by category",
     // TODO(confirm): venue (likely the IIT Delhi athletics ground).
     venue: VENUE_TBA,
-    description:
-      "Sprints, relays and field events, with separate classes for visual impairment (B1–B3) and other disabilities.",
+    description: "Track sprints with separate classes for visual impairment (B1–B3) and other disabilities.",
     icon: "athletics",
     image: icon("athletics"),
     teamEvent: false,
     pastEditions: [2024, 2025, 2026],
-    status: "current",
-  },
-  {
-    id: "cricket",
-    name: "Cricket (Diverse Disabilities)",
-    category: "team",
-    classes: ["diverse"],
-    eligibility:
-      "Mixed teams of students with diverse disabilities; mixed-gender squads where everyone plays together.",
-    // TODO(confirm): squad size, overs and rules.
-    format: "Inter-college team tournament with mixed-gender squads",
-    // TODO(confirm): venue (likely the IIT Delhi cricket ground).
-    venue: VENUE_TBA,
-    description:
-      "An inclusive cricket tournament where athletes with different disabilities and genders share the same squads.",
-    icon: "cricket",
-    image: icon("cricket"),
-    teamEvent: true,
-    pastEditions: [2026],
     status: "current",
   },
   {
@@ -135,6 +115,60 @@ export const events: SangamEvent[] = [
     image: icon("cricket"),
     teamEvent: true,
     pastEditions: [2024, 2025, 2026],
+    status: "current",
+  },
+  {
+    id: "blind-chess",
+    name: "Blind Chess",
+    category: "mind",
+    classes: ["visual-b1", "visual-b2", "visual-b3"],
+    eligibility: "Students with visual impairment.",
+    // TODO(confirm): format and time control.
+    format: "Individual tournament on tactile chess boards",
+    // TODO(confirm): venue.
+    venue: "Mittal Sports Complex",
+    description:
+      "Chess for players with visual impairment, played on tactile boards.",
+    icon: "chess",
+    image: icon("chess"),
+    teamEvent: false,
+    pastEditions: [2025, 2026],
+    status: "current",
+  },
+  {
+    id: "cricket",
+    name: "Cricket",
+    category: "team",
+    classes: ["diverse"],
+    eligibility:
+      "Mixed teams of students with diverse disabilities; mixed-gender squads where everyone plays together.",
+    // TODO(confirm): squad size, overs and rules.
+    format: "Inter-college team tournament with mixed-gender squads",
+    // TODO(confirm): venue (likely the IIT Delhi cricket ground).
+    venue: VENUE_TBA,
+    description:
+      "An inclusive cricket tournament where athletes with different disabilities and genders share the same squads.",
+    icon: "cricket",
+    image: icon("cricket"),
+    teamEvent: true,
+    pastEditions: [2026],
+    status: "current",
+  },
+  {
+    id: "chess",
+    name: "Chess",
+    category: "mind",
+    classes: ["open"],
+    eligibility: "Students with disabilities.",
+    // TODO(confirm): format (Swiss/knockout) and time control.
+    format: "Individual tournament",
+    // TODO(confirm): venue.
+    venue: "Mittal Sports Complex",
+    description: "Individual chess, open to students with disabilities.",
+    icon: "chess",
+    image: icon("chess"),
+    teamEvent: false,
+    pastEditions: [2024, 2026],
     status: "current",
   },
   {
@@ -174,75 +208,58 @@ export const events: SangamEvent[] = [
     status: "current",
   },
   {
-    id: "chess",
-    name: "Chess",
-    category: "mind",
-    classes: ["open"],
-    eligibility: "Students with disabilities.",
-    // TODO(confirm): format (Swiss/knockout) and time control.
-    format: "Individual tournament",
-    // TODO(confirm): venue.
-    venue: "Mittal Sports Complex",
-    description: "Individual chess, open to students with disabilities.",
-    icon: "chess",
-    image: icon("chess"),
-    teamEvent: false,
-    pastEditions: [2024, 2026],
-    status: "current",
-  },
-  {
-    id: "blind-chess",
-    name: "Blind Chess",
-    category: "mind",
-    classes: ["visual-b1", "visual-b2", "visual-b3"],
-    eligibility: "Students with visual impairment.",
-    // TODO(confirm): format and time control.
-    format: "Individual tournament on tactile chess boards",
-    // TODO(confirm): venue.
-    venue: "Mittal Sports Complex",
-    description:
-      "Chess for players with visual impairment, played on tactile boards.",
-    icon: "chess",
-    image: icon("chess"),
-    teamEvent: false,
-    pastEditions: [2025, 2026],
-    status: "current",
-  },
-  {
-    id: "basketball",
-    name: "Basketball",
-    category: "team",
-    // TODO(confirm): categories (e.g. wheelchair basketball vs. other classes); listed on the 2026 backdrop only.
-    classes: ["open"],
-    eligibility: "Students with disabilities; categories to be announced.",
-    // TODO(confirm): format, team size and rules.
-    format: "Inter-college team tournament",
-    // TODO(confirm): venue (likely the IIT Delhi basketball courts).
+    id: "javelin-throw",
+    name: "Javelin Throw",
+    category: "athletics",
+    // TODO(confirm): classes.
+    classes: ["visual-b1", "visual-b2", "visual-b3", "lower-limb", "upper-limb", "hearing", "wheelchair"],
+    eligibility: "Students with disabilities, grouped by classification, including seated throwers.",
+    // TODO(confirm): format and number of attempts.
+    format: "Individual field event, by category",
+    // TODO(confirm): venue (likely the IIT Delhi athletics ground).
     venue: VENUE_TBA,
-    description:
-      "Inter-college basketball for students with disabilities.",
-    icon: "basketball",
-    image: icon("basketball"),
-    teamEvent: true,
-    pastEditions: [2026],
+    description: "A field event with standing and seated classes, so wheelchair users can compete too.",
+    icon: "athletics",
+    image: icon("athletics"),
+    teamEvent: false,
+    pastEditions: [],
     status: "current",
   },
   {
-    id: "carrom",
-    name: "Carrom",
-    category: "indoor",
-    classes: ["open"],
-    eligibility: "Students with disabilities.",
-    // TODO(confirm): whether carrom returns for 2027 (played in 2024 per the OAE About page
-    // and in 2025 per press; not on the 2026 backdrop).
-    format: "Singles / doubles",
+    id: "long-jump",
+    name: "Long Jump",
+    category: "athletics",
+    // TODO(confirm): classes.
+    classes: ["visual-b1", "visual-b2", "visual-b3", "lower-limb", "upper-limb", "hearing"],
+    eligibility: "Students with disabilities, grouped by classification.",
+    // TODO(confirm): format and number of attempts.
+    format: "Individual field event, by category",
+    // TODO(confirm): venue (likely the IIT Delhi athletics ground).
     venue: VENUE_TBA,
-    description: "A classic indoor board game, played at SANGAM 2024 and 2025.",
-    icon: null,
-    image: null,
+    description: "A field event with separate classes for visual impairment and other disabilities.",
+    icon: "athletics",
+    image: icon("athletics"),
     teamEvent: false,
-    pastEditions: [2024, 2025],
-    status: "past",
+    pastEditions: [],
+    status: "current",
+  },
+  {
+    id: "shotput",
+    name: "Shotput",
+    category: "athletics",
+    // TODO(confirm): classes.
+    classes: ["visual-b1", "visual-b2", "visual-b3", "lower-limb", "upper-limb", "hearing", "wheelchair"],
+    eligibility: "Students with disabilities, grouped by classification, including seated throwers.",
+    // TODO(confirm): format and number of attempts.
+    format: "Individual field event, by category",
+    // TODO(confirm): venue (likely the IIT Delhi athletics ground).
+    venue: VENUE_TBA,
+    description: "A field event with standing and seated classes, so wheelchair users can compete too.",
+    icon: "athletics",
+    image: icon("athletics"),
+    teamEvent: false,
+    pastEditions: [],
+    status: "current",
   },
 ];
 

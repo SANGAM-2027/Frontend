@@ -44,7 +44,7 @@ export const faqs: FaqItem[] = [
     question: "Which sports are included?",
     // TODO(confirm): final list for this edition.
     answer:
-      "Sports include athletics, cricket, blind cricket, badminton, table tennis, chess, blind chess and basketball. The final list for this edition will be announced on the Events page.",
+      "The events are sprint, blind cricket, blind chess, cricket, chess, badminton, table tennis, javelin throw, long jump and shotput. Details for each are on the Events page.",
     confirmed: false,
   },
   {

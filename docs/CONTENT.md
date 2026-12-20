@@ -5,8 +5,9 @@ Anything unconfirmed is marked `// TODO(confirm): ...` in code and listed at the
 Researched 27 Nov 2026.
 
 **What the site shows now:** past results and the "Past editions" block have been removed from the pages, and
-past-only events (carrom) are not listed. The edition facts below are kept as a research record, and edition
-history is still in `about.ts` (carrom is still in `events.ts`). The About summary, headline stats and gallery captions still mention earlier
+past-only events are not listed. The SANGAM 27 event list in `events.ts` is Sprint, Blind Cricket, Blind Chess,
+Cricket, Chess, Badminton, Table Tennis, Javelin Throw, Long Jump and Shotput. The edition facts below are kept as a
+research record, and edition history is still in `about.ts`. The About summary, headline stats and gallery captions still mention earlier
 editions. About now appears on the Team page.
 
 ## Sources
