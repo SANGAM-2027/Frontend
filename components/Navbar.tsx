@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SafeImage from "@/components/SafeImage";
 import SangamWordmark from "@/components/SangamWordmark";
-import { IITD_LOGO, SANGAM_LOGO } from "@/components/brand";
+import { IITD_LOGO, SANGAM_CENTER_LOGO } from "@/components/brand";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { homePathFor } from "@/lib/auth";
 
@@ -87,7 +87,7 @@ export default function Navbar() {
                 >
                     <Link href="/" className="cursor-pointer block w-full h-full relative" aria-label="Sangam home">
                         <SafeImage
-                            src={SANGAM_LOGO}
+                            src={SANGAM_CENTER_LOGO}
                             alt=""
                             fill
                             sizes="64px"
@@ -154,7 +154,7 @@ export default function Navbar() {
                     <div className="w-16 h-16 relative mx-2 -translate-y-1">
                         <Link href="/" className="cursor-pointer block w-full h-full relative" aria-label="Sangam home">
                             <SafeImage
-                                src={SANGAM_LOGO}
+                                src={SANGAM_CENTER_LOGO}
                                 alt=""
                                 fill
                                 sizes="64px"

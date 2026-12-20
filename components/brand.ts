@@ -5,6 +5,8 @@
  */
 /** Square mark, for small spots: navbar, marquee, loader, footer, favicon. */
 export const SANGAM_LOGO = "/sangam/logos/sangam_mark.svg";
+/** SANGAM 27 flame, for the navbar centre (desktop and compact). */
+export const SANGAM_CENTER_LOGO = "/logos/sangam_center_logo_27.png";
 /** Landing-page centre logo: the SANGAM 27 logo with white lettering for dark backgrounds. */
 export const SANGAM_HERO_LOGO = "/logos/sangam_hero_logo_27.png";
 /** Wheelchair javelin thrower, drawn on the same canvas as /heroes/waves_only.png. */
