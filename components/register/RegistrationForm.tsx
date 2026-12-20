@@ -22,7 +22,6 @@ import {
     ACCESSIBILITY_NEEDS,
     DISABILITY_CATEGORIES,
     FIELD_IDS as F,
-    FOOD_PREFERENCES,
     GENDERS,
     REGISTRATION_TYPES,
     STEPS,
@@ -406,7 +405,7 @@ export default function RegistrationForm() {
                                 maxLength={1000}
                                 value={form.accessibilityNotes}
                                 onChange={(v) => update("accessibilityNotes", v)}
-                                hint="For example: dietary restrictions, medication timings, or how you prefer to receive information."
+                                hint="For example: medication timings, or how you prefer to receive information."
                             />
                         </>
                     )}
@@ -581,25 +580,6 @@ export default function RegistrationForm() {
                                     />
                                 </div>
                             </fieldset>
-
-                            <RadioGroup
-                                id={F.food}
-                                legend="Food preference"
-                                columns={2}
-                                options={FOOD_PREFERENCES}
-                                value={form.food}
-                                onChange={(v) => update("food", v as FormState["food"])}
-                                error={errors[F.food]}
-                            />
-                            {form.food === "other" && (
-                                <TextField
-                                    id={F.foodOther}
-                                    label="Describe your food preference"
-                                    value={form.foodOther}
-                                    onChange={(v) => update("foodOther", v)}
-                                    error={errors[F.foodOther]}
-                                />
-                            )}
 
                             <fieldset className="space-y-3">
                                 <legend className="mb-2 text-lg font-semibold text-white">Consent</legend>

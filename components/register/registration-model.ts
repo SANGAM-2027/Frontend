@@ -1,7 +1,6 @@
 import type {
     AccessibilityNeed,
     DisabilityCategory,
-    FoodPreference,
     RegistrationPayload,
     RegistrationType,
 } from "@/lib/api";
@@ -31,14 +30,6 @@ export const ACCESSIBILITY_NEEDS: { value: AccessibilityNeed; label: string }[] 
     { value: "screen-reader-material", label: "Screen-reader friendly material" },
     { value: "accessible-accommodation", label: "Accessible accommodation" },
     { value: "escort-required", label: "Escort required" },
-    { value: "dietary-needs", label: "Dietary needs" },
-];
-
-export const FOOD_PREFERENCES: { value: FoodPreference; label: string }[] = [
-    { value: "veg", label: "Vegetarian" },
-    { value: "non-veg", label: "Non-vegetarian" },
-    { value: "jain", label: "Jain" },
-    { value: "other", label: "Other" },
 ];
 
 export const GENDERS = [
@@ -78,8 +69,6 @@ export interface FormState {
     emergencyName: string;
     emergencyRelation: string;
     emergencyPhone: string;
-    food: FoodPreference | "";
-    foodOther: string;
     consentAccurate: boolean;
     consentMedical: boolean;
     consentMedia: boolean;
@@ -114,8 +103,6 @@ export const initialState: FormState = {
     emergencyName: "",
     emergencyRelation: "",
     emergencyPhone: "",
-    food: "",
-    foodOther: "",
     consentAccurate: false,
     consentMedical: false,
     consentMedia: false,
@@ -177,8 +164,6 @@ export const FIELD_IDS = {
     emergencyName: "reg-emergency-name",
     emergencyRelation: "reg-emergency-relation",
     emergencyPhone: "reg-emergency-phone",
-    food: "reg-food",
-    foodOther: "reg-food-other",
     consentAccurate: "reg-consent-accurate",
     consentMedical: "reg-consent-medical",
     consentMedia: "reg-consent-media",
@@ -244,8 +229,6 @@ export function validateStep(step: StepId, s: FormState): Errors {
             if (!s.emergencyPhone.trim()) e[F.emergencyPhone] = "Enter your emergency contact's phone number.";
             else if (!validPhone(s.emergencyPhone))
                 e[F.emergencyPhone] = "Enter an emergency phone number with 10 to 15 digits.";
-            if (!s.food) e[F.food] = "Choose a food preference.";
-            if (s.food === "other" && !s.foodOther.trim()) e[F.foodOther] = "Describe your food preference.";
             if (!s.consentAccurate) e[F.consentAccurate] = "Confirm that the information you gave is accurate.";
             if (isAthlete(s.registrationType) && !s.consentMedical)
                 e[F.consentMedical] = "Confirm that you are medically fit to take part.";
@@ -261,7 +244,6 @@ export function toSummary(errors: Errors, s: FormState, eventIds: string[]): Sum
         let targetId = id;
         if (id === FIELD_IDS.registrationType)
             targetId = optionId(id, s.registrationType || REGISTRATION_TYPES[0].value);
-        else if (id === FIELD_IDS.food) targetId = optionId(id, s.food || FOOD_PREFERENCES[0].value);
         else if (id === FIELD_IDS.events && eventIds[0]) targetId = optionId(id, eventIds[0]);
         else if (id === FIELD_IDS.members) targetId = "reg-add-member";
         return { targetId, message };
@@ -274,7 +256,7 @@ function optionalStr(v: string) {
 }
 
 export function toPayload(s: FormState): RegistrationPayload {
-    if (!s.registrationType || !s.food) throw new Error("Form is incomplete");
+    if (!s.registrationType) throw new Error("Form is incomplete");
     const type = s.registrationType;
     return {
         registrationType: type,
@@ -317,7 +299,6 @@ export function toPayload(s: FormState): RegistrationPayload {
             relation: s.emergencyRelation.trim(),
             phone: s.emergencyPhone.trim(),
         },
-        food: { preference: s.food, other: s.food === "other" ? optionalStr(s.foodOther) : undefined },
         consent: {
             informationAccurate: s.consentAccurate,
             medicalFitness: s.consentMedical,

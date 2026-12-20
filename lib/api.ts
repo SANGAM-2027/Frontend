@@ -27,10 +27,7 @@ export type AccessibilityNeed =
     | "sign-language-interpreter"
     | "screen-reader-material"
     | "accessible-accommodation"
-    | "escort-required"
-    | "dietary-needs";
-
-export type FoodPreference = "veg" | "non-veg" | "jain" | "other";
+    | "escort-required";
 
 export interface TeamMember {
     name: string;
@@ -72,10 +69,6 @@ export interface RegistrationPayload {
         name: string;
         relation: string;
         phone: string;
-    };
-    food: {
-        preference: FoodPreference;
-        other?: string;
     };
     consent: {
         informationAccurate: boolean;
