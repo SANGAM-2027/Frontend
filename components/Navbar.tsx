@@ -68,15 +68,13 @@ export default function Navbar() {
                             className="object-contain"
                         />
                     </Link>
-                    <div className="h-full rounded-lg bg-white/95 p-1 shrink-0">
-                        <Image
-                            src="/logos/sangam_old_logo.jpeg"
-                            alt="Sangam logo"
-                            width={621}
-                            height={474}
-                            className="h-full w-auto object-contain rounded"
-                        />
-                    </div>
+                    <Image
+                        src="/logos/sangam_header_logo.png"
+                        alt="Sangam logo"
+                        width={318}
+                        height={256}
+                        className="h-full w-auto object-contain shrink-0"
+                    />
                 </motion.div>
 
                 {/* Mobile Center Logo */}
