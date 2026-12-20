@@ -7,7 +7,9 @@ Gallery sources were checked on 27 Nov 2026 against https://oae.iitd.ac.in (`/ga
 
 | File (under `public/`) | Source | Use |
 |---|---|---|
-| `sangam/logos/sangam_hero_logo.svg` | Drawn for this site, following the layout of the Sportech 2026 hero logo. **Not an official logo; needs OAE approval.** | Landing-page centre logo |
+| `logos/sangam_hero_logo_27.png` | Made from the official SANGAM 27 logo (`logos/sangam_logo.jpeg`): footer bar and white/watermark background removed, purple lettering recoloured white, flame and "27" kept. | Landing-page centre logo |
+| `logos/sangam_logo.jpeg` | Official SANGAM 27 logo on a white background | Source for the hero logo |
+| `sangam/logos/sangam_hero_logo.svg` | Drawn for this site, following the layout of the Sportech 2026 hero logo. **No longer used**; kept until it is deleted. | None |
 | `sangam/logos/sangam_mark.svg` | Redrawn from the SANGAM 2026 stage backdrop. Replace with the official file when available. | Navbar, marquee, loader, footer, favicon |
 | `sangam/logos/sangam_mark_512.png` | Raster of the mark | Apple touch icon |
 | `sangam/hero/seated_thrower.svg` | Drawn for this site on the same 1394x962 canvas as the waves, so the two stay aligned | Landing-page wheelchair javelin thrower |

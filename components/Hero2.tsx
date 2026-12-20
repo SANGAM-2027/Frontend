@@ -41,10 +41,10 @@ export default function Hero2() {
           transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
           className="relative z-30 w-[82%] max-w-[600px] pointer-events-auto"
         >
-          <h1 id="hero-heading" className="relative mx-auto w-full aspect-[1450/600] max-h-[34vh]">
+          <h1 id="hero-heading" className="relative mx-auto w-full aspect-[1400/490] max-h-[34vh]">
             <SafeImage
               src={SANGAM_HERO_LOGO}
-              alt="IIT Delhi's Sangam: Where inclusion takes the field"
+              alt="Sangam 27: National Inclusive Sports Fest, conducted by IIT Delhi"
               fill
               sizes="(max-width: 732px) 82vw, 600px"
               className="object-contain drop-shadow-4xl transition-all duration-500 ease-in-out hover:scale-105 hover:drop-shadow-[0_0_25px_rgba(169,123,240,0.35)]"

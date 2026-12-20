@@ -5,8 +5,8 @@
  */
 /** Square mark, for small spots: navbar, marquee, loader, footer, favicon. */
 export const SANGAM_LOGO = "/sangam/logos/sangam_mark.svg";
-/** Landing-page centre logo (white lettering for dark backgrounds). Designed for this site. */
-export const SANGAM_HERO_LOGO = "/sangam/logos/sangam_hero_logo.svg";
+/** Landing-page centre logo: the SANGAM 27 logo with white lettering for dark backgrounds. */
+export const SANGAM_HERO_LOGO = "/logos/sangam_hero_logo_27.png";
 /** Wheelchair javelin thrower, drawn on the same canvas as /heroes/waves_only.png. */
 export const SANGAM_HERO_ATHLETE = "/sangam/hero/seated_thrower.svg";
 export const IITD_LOGO = "/logos/iitd_logo 1.png";
