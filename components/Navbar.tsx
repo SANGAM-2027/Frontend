@@ -54,12 +54,12 @@ export default function Navbar() {
             <header className="fixed font-ethnocentric top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-8 py-4 backdrop-blur-md bg-black/20">
                 {/* Left Logo */}
                 <motion.div
-                    className="w-10 h-10 md:w-12 md:h-12 relative z-50"
+                    className="flex items-center gap-3 h-10 md:h-12 relative z-50"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                 >
-                    <Link href="/" className="cursor-pointer block w-full h-full relative" aria-label="IIT Delhi logo, Sangam home">
+                    <Link href="/" className="cursor-pointer block w-10 h-10 md:w-12 md:h-12 relative shrink-0" aria-label="IIT Delhi logo, Sangam home">
                         <Image
                             src={IITD_LOGO}
                             alt=""
@@ -68,11 +68,21 @@ export default function Navbar() {
                             className="object-contain"
                         />
                     </Link>
+                    <div className="h-full rounded-lg bg-white/95 p-1 shrink-0">
+                        <Image
+                            src="/logos/sangam_old_logo.jpeg"
+                            alt="Sangam logo"
+                            width={621}
+                            height={474}
+                            className="h-full w-auto object-contain rounded"
+                        />
+                    </div>
                 </motion.div>
 
                 {/* Mobile Center Logo */}
                 <motion.div
-                    className="nav-compact-block lg:hidden w-16 h-16 relative"
+                    className="nav-compact-block lg:hidden w-16 h-16 absolute left-1/2 top-1/2"
+                    style={{ x: "-50%", y: "-50%" }}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.6, delay: 0.2 }}
@@ -88,6 +98,8 @@ export default function Navbar() {
                         />
                     </Link>
                 </motion.div>
+                {/* Keeps the header as tall as the absolutely centred logo. */}
+                <div className="nav-compact-block lg:hidden w-0 h-16" aria-hidden="true" />
 
                 {/* Hamburger Menu Button - Mobile Only */}
                 <button
