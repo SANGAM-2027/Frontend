@@ -48,7 +48,13 @@ export default function Navbar() {
         { name: "REGISTER", href: "/register" },
     ];
 
-    const allNavItems = [...navItemsLeft, ...navItemsRight];
+    const drawerItems = [
+        ...navItemsLeft,
+        ...navItemsRight,
+        { name: "SCHEDULE", href: "/schedule" },
+        { name: "LEADERBOARDS", href: "/leaderboards" },
+        { name: accountLabel, href: accountHref },
+    ];
 
     return (
         <>
@@ -229,49 +235,32 @@ export default function Navbar() {
                             ref={drawerRef}
                             aria-label="Main"
                             style={{ paddingTop: "calc(6rem + var(--announcement-h, 0px))" }}
-                            className="fixed top-0 right-0 z-40 h-full w-64 bg-black/95 border-l border-white/10 nav-compact-flex xl:hidden pt-24 px-6 flex flex-col gap-6"
+                            className="fixed top-0 right-0 z-40 h-[100dvh] max-h-[100dvh] w-64 max-w-[85vw] bg-black/95 border-l border-white/10 nav-compact-flex xl:hidden flex flex-col"
                             initial={{ x: "100%" }}
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}
                             transition={{ type: "spring", damping: 25, stiffness: 200 }}
                         >
-                            {allNavItems.map((item) => {
-                                const isExternal = item.href.startsWith("http");
-                                return (
-                                    <Link
-                                        key={item.name}
-                                        href={item.href}
-                                        target={isExternal ? "_blank" : undefined}
-                                        rel={isExternal ? "noopener noreferrer" : undefined}
-                                        aria-current={pathname === item.href ? "page" : undefined}
-                                        className="text-lg font-medium  font-ethnocentric text-white/80 hover:text-white transition-colors tracking-widest border-b border-white/10 pb-4"
-                                        onClick={() => setIsMenuOpen(false)}
-                                    >
-                                        {item.name}
-                                    </Link>
-                                )
-                            })}
-                            <Link
-                                href="/schedule"
-                                className="text-lg font-medium font-ethnocentric text-white/80 hover:text-white transition-colors tracking-widest border-b border-white/10 pb-4"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                SCHEDULE
-                            </Link>
-                            <Link
-                                href="/leaderboards"
-                                className="text-lg font-medium font-ethnocentric text-white/80 hover:text-white transition-colors tracking-widest border-b border-white/10 pb-4"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                LEADERBOARDS
-                            </Link>
-                            <Link
-                                href={accountHref}
-                                className="text-lg font-medium font-ethnocentric text-white/80 hover:text-white transition-colors tracking-widest border-b border-white/10 pb-4"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                {accountLabel}
-                            </Link>
+                            {/* Bottom padding keeps the last link clear of the Android
+                                navigation bar and the floating accessibility button. */}
+                            <div className="flex min-h-0 flex-1 flex-col gap-1 sm:gap-2 overflow-y-auto overscroll-contain px-6 pb-[max(6rem,calc(env(safe-area-inset-bottom)+5rem))]">
+                                {drawerItems.map((item) => {
+                                    const isExternal = item.href.startsWith("http");
+                                    return (
+                                        <Link
+                                            key={item.href}
+                                            href={item.href}
+                                            target={isExternal ? "_blank" : undefined}
+                                            rel={isExternal ? "noopener noreferrer" : undefined}
+                                            aria-current={pathname === item.href ? "page" : undefined}
+                                            className="flex min-h-12 shrink-0 items-center border-b border-white/10 py-2 text-base sm:text-lg font-medium font-ethnocentric tracking-widest text-white/80 hover:text-white transition-colors"
+                                            onClick={() => setIsMenuOpen(false)}
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    );
+                                })}
+                            </div>
                         </motion.nav>
                     </>
                 )}
