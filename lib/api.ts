@@ -14,25 +14,9 @@ export type RegistrationType =
     | "official"
     | "volunteer";
 
-export type DisabilityCategory =
-    | "locomotor"
-    | "visual"
-    | "hearing-speech"
-    | "intellectual-developmental"
-    | "multiple"
-    | "other";
-
-export type AccessibilityNeed =
-    | "wheelchair-access"
-    | "sign-language-interpreter"
-    | "screen-reader-material"
-    | "accessible-accommodation"
-    | "escort-required";
-
 export interface TeamMember {
     name: string;
     age: number | null;
-    disabilityCategory: DisabilityCategory | "";
 }
 
 export interface RegistrationPayload {
@@ -45,17 +29,6 @@ export interface RegistrationPayload {
         city: string;
         gender?: string;
         age: number;
-    };
-    /** Not collected for volunteers / officials unless they choose to share it. */
-    disability?: {
-        category: DisabilityCategory;
-        categoryOther?: string;
-        udidNumber?: string;
-        assistiveDevices?: string;
-    };
-    accessibility: {
-        needs: AccessibilityNeed[];
-        notes?: string;
     };
     /** Event ids the participant / team wants to take part in. */
     events: string[];

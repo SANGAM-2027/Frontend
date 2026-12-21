@@ -1,9 +1,4 @@
-import type {
-    AccessibilityNeed,
-    DisabilityCategory,
-    RegistrationPayload,
-    RegistrationType,
-} from "@/lib/api";
+import type { RegistrationPayload, RegistrationType } from "@/lib/api";
 import { closedTypeMessage } from "@/lib/registration-access";
 import type { SummaryError } from "./FormFields";
 import { optionId } from "./FormFields";
@@ -14,23 +9,6 @@ export const REGISTRATION_TYPES: { value: RegistrationType; label: string; descr
     { value: "escort", label: "Escort / companion", description: "Accompany and support a participant during the fest." },
     { value: "official", label: "Official (referee)", description: "Help officiate or referee events." },
     { value: "volunteer", label: "Volunteer", description: "Help run Sangam on the ground." },
-];
-
-export const DISABILITY_CATEGORIES: { value: DisabilityCategory; label: string }[] = [
-    { value: "locomotor", label: "Locomotor disability" },
-    { value: "visual", label: "Visual impairment (blind / low vision)" },
-    { value: "hearing-speech", label: "Hearing or speech impairment" },
-    { value: "intellectual-developmental", label: "Intellectual or developmental disability" },
-    { value: "multiple", label: "Multiple disabilities" },
-    { value: "other", label: "Other" },
-];
-
-export const ACCESSIBILITY_NEEDS: { value: AccessibilityNeed; label: string }[] = [
-    { value: "wheelchair-access", label: "Wheelchair access" },
-    { value: "sign-language-interpreter", label: "Sign-language interpreter" },
-    { value: "screen-reader-material", label: "Screen-reader friendly material" },
-    { value: "accessible-accommodation", label: "Accessible accommodation" },
-    { value: "escort-required", label: "Escort required" },
 ];
 
 export const GENDERS = [
@@ -45,7 +23,6 @@ export interface MemberState {
     key: string;
     name: string;
     age: string;
-    disabilityCategory: DisabilityCategory | "";
 }
 
 export interface FormState {
@@ -58,12 +35,6 @@ export interface FormState {
     gender: string;
     age: string;
     accompanying: string;
-    disabilityCategory: DisabilityCategory | "";
-    disabilityOther: string;
-    udid: string;
-    assistiveDevices: string;
-    accessibilityNeeds: AccessibilityNeed[];
-    accessibilityNotes: string;
     events: string[];
     teamName: string;
     members: MemberState[];
@@ -79,7 +50,7 @@ export interface FormState {
 let memberCounter = 0;
 export function newMember(): MemberState {
     memberCounter += 1;
-    return { key: `m${memberCounter}`, name: "", age: "", disabilityCategory: "" };
+    return { key: `m${memberCounter}`, name: "", age: "" };
 }
 
 export const initialState: FormState = {
@@ -92,12 +63,6 @@ export const initialState: FormState = {
     gender: "",
     age: "",
     accompanying: "",
-    disabilityCategory: "",
-    disabilityOther: "",
-    udid: "",
-    assistiveDevices: "",
-    accessibilityNeeds: [],
-    accessibilityNotes: "",
     events: [],
     teamName: "",
     members: [],
@@ -113,14 +78,13 @@ export const initialState: FormState = {
 export const STEPS = [
     { id: "type", title: "Registration type" },
     { id: "personal", title: "Your details" },
-    { id: "accessibility", title: "Disability & access needs" },
     { id: "events", title: "Events" },
     { id: "final", title: "Emergency contact & consent" },
 ] as const;
 
 export type StepId = (typeof STEPS)[number]["id"];
 
-/** Athletes (individual or team) must give disability info and pick events. */
+/** Athletes (individual or team) must pick events and confirm medical fitness. */
 export function isAthlete(t: FormState["registrationType"]) {
     return t === "individual" || t === "team";
 }
@@ -153,12 +117,6 @@ export const FIELD_IDS = {
     gender: "reg-gender",
     age: "reg-age",
     accompanying: "reg-accompanying",
-    disabilityCategory: "reg-disability-category",
-    disabilityOther: "reg-disability-other",
-    udid: "reg-udid",
-    assistiveDevices: "reg-assistive-devices",
-    accessibilityNeeds: "reg-access-needs",
-    accessibilityNotes: "reg-access-notes",
     events: "reg-events",
     teamName: "reg-team-name",
     members: "reg-team-members",
@@ -171,7 +129,7 @@ export const FIELD_IDS = {
     consentData: "reg-consent-data",
 } as const;
 
-export function memberFieldId(key: string, field: "name" | "age" | "disability") {
+export function memberFieldId(key: string, field: "name" | "age") {
     return `reg-member-${key}-${field}`;
 }
 
@@ -204,14 +162,6 @@ export function validateStep(step: StepId, s: FormState, closedTypes: ReadonlySe
             else if (!validAge(s.age, 8, 100)) e[F.age] = "Enter an age between 8 and 100, in years.";
             if (s.registrationType === "escort" && !s.accompanying.trim())
                 e[F.accompanying] = "Enter the name of the participant you will accompany.";
-            break;
-        case "accessibility":
-            if (isAthlete(s.registrationType) && !s.disabilityCategory)
-                e[F.disabilityCategory] = "Choose a disability category.";
-            if (s.disabilityCategory === "other" && !s.disabilityOther.trim())
-                e[F.disabilityOther] = "Describe your disability category.";
-            if (s.udid.trim() && !/^[A-Za-z0-9\-/ ]{4,40}$/.test(s.udid.trim()))
-                e[F.udid] = "The UDID or certificate number can only contain letters, numbers, spaces, - and /.";
             break;
         case "events":
             if (isAthlete(s.registrationType) && s.events.length === 0)
@@ -275,18 +225,6 @@ export function toPayload(s: FormState): RegistrationPayload {
             gender: optionalStr(s.gender),
             age: Number(s.age),
         },
-        disability: s.disabilityCategory
-            ? {
-                  category: s.disabilityCategory,
-                  categoryOther: s.disabilityCategory === "other" ? optionalStr(s.disabilityOther) : undefined,
-                  udidNumber: optionalStr(s.udid),
-                  assistiveDevices: optionalStr(s.assistiveDevices),
-              }
-            : undefined,
-        accessibility: {
-            needs: s.accessibilityNeeds,
-            notes: optionalStr(s.accessibilityNotes),
-        },
         events: choosesEvents(type) ? s.events : [],
         team:
             type === "team"
@@ -295,7 +233,6 @@ export function toPayload(s: FormState): RegistrationPayload {
                       members: s.members.map((m) => ({
                           name: m.name.trim(),
                           age: m.age.trim() ? Number(m.age) : null,
-                          disabilityCategory: m.disabilityCategory,
                       })),
                   }
                 : undefined,

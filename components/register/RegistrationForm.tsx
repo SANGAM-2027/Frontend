@@ -26,8 +26,6 @@ import StepIndicator from "./StepIndicator";
 import RegistrationSuccess from "./RegistrationSuccess";
 import { publishedEventOptions, type RegisterEventOption } from "./events-fallback";
 import {
-    ACCESSIBILITY_NEEDS,
-    DISABILITY_CATEGORIES,
     FIELD_IDS as F,
     GENDERS,
     REGISTRATION_TYPES,
@@ -398,81 +396,6 @@ export default function RegistrationForm() {
                         </div>
                     )}
 
-                    {step.id === "accessibility" && (
-                        <>
-                            <fieldset className="space-y-6">
-                                <legend className="mb-2 text-lg font-semibold text-white">Disability information</legend>
-                                {!athlete && (
-                                    <p className="text-sm text-gray-300">
-                                        Share this only if you have a disability and would like us to know.
-                                    </p>
-                                )}
-                                <div className="grid gap-6 md:grid-cols-2">
-                                    <SelectField
-                                        id={F.disabilityCategory}
-                                        label="Disability category"
-                                        optional={!athlete}
-                                        options={DISABILITY_CATEGORIES}
-                                        value={form.disabilityCategory}
-                                        onChange={(v) =>
-                                            update("disabilityCategory", v as FormState["disabilityCategory"])
-                                        }
-                                        error={errors[F.disabilityCategory]}
-                                        hint={athlete ? "Used to place you in the right event category." : undefined}
-                                    />
-                                    {form.disabilityCategory === "other" && (
-                                        <TextField
-                                            id={F.disabilityOther}
-                                            label="Describe your disability category"
-                                            value={form.disabilityOther}
-                                            onChange={(v) => update("disabilityOther", v)}
-                                            error={errors[F.disabilityOther]}
-                                        />
-                                    )}
-                                    <TextField
-                                        id={F.udid}
-                                        label="UDID or disability certificate number"
-                                        optional
-                                        maxLength={40}
-                                        value={form.udid}
-                                        onChange={(v) => update("udid", v)}
-                                        error={errors[F.udid]}
-                                        hint="Unique Disability ID card number, if you have one."
-                                    />
-                                    <TextField
-                                        id={F.assistiveDevices}
-                                        label="Assistive devices you use"
-                                        optional
-                                        value={form.assistiveDevices}
-                                        onChange={(v) => update("assistiveDevices", v)}
-                                        hint="For example: wheelchair, crutches, white cane, hearing aid."
-                                        className="md:col-span-2"
-                                    />
-                                </div>
-                            </fieldset>
-
-                            <CheckboxGroup
-                                id={F.accessibilityNeeds}
-                                legend="Accessibility needs during the fest"
-                                optional
-                                hint="Select all that apply. This helps us arrange support in advance."
-                                options={ACCESSIBILITY_NEEDS}
-                                values={form.accessibilityNeeds}
-                                onChange={(v) => update("accessibilityNeeds", v as FormState["accessibilityNeeds"])}
-                            />
-                            <TextField
-                                id={F.accessibilityNotes}
-                                label="Anything else we should know?"
-                                optional
-                                multiline
-                                maxLength={1000}
-                                value={form.accessibilityNotes}
-                                onChange={(v) => update("accessibilityNotes", v)}
-                                hint="For example: medication timings, or how you prefer to receive information."
-                            />
-                        </>
-                    )}
-
                     {step.id === "events" && (
                         <>
                             {events === null && (
@@ -538,7 +461,7 @@ export default function RegistrationForm() {
                                                         <legend className="px-2 font-semibold text-white">
                                                             Team member {i + 1}
                                                         </legend>
-                                                        <div className="grid gap-4 md:grid-cols-3">
+                                                        <div className="grid gap-4 md:grid-cols-2">
                                                             <TextField
                                                                 id={memberFieldId(m.key, "name")}
                                                                 label="Full name"
@@ -555,19 +478,6 @@ export default function RegistrationForm() {
                                                                 value={m.age}
                                                                 onChange={(v) => updateMember(m.key, { age: v })}
                                                                 error={errors[memberFieldId(m.key, "age")]}
-                                                            />
-                                                            <SelectField
-                                                                id={memberFieldId(m.key, "disability")}
-                                                                label="Disability category"
-                                                                optional
-                                                                options={DISABILITY_CATEGORIES}
-                                                                value={m.disabilityCategory}
-                                                                onChange={(v) =>
-                                                                    updateMember(m.key, {
-                                                                        disabilityCategory:
-                                                                            v as MemberState["disabilityCategory"],
-                                                                    })
-                                                                }
                                                             />
                                                         </div>
                                                         <SecondaryButton
@@ -664,7 +574,7 @@ export default function RegistrationForm() {
                                 )}
                                 <Checkbox
                                     id={F.consentData}
-                                    label="I agree that IIT Delhi and the Office of Accessible Education may use my data, including disability information, only to organise Sangam and provide accessibility support."
+                                    label="I agree that IIT Delhi and the Office of Accessible Education may use the information I have given here only to organise Sangam."
                                     checked={form.consentData}
                                     onChange={(v) => update("consentData", v)}
                                     error={errors[F.consentData]}

@@ -83,7 +83,7 @@ export const faqs: FaqItem[] = [
     question: "What accessibility support is available on campus?",
     // TODO(confirm): specific arrangements (e-cart, help desk, accessible accommodation) for the fest.
     answer:
-      "OAE follows IIT Delhi's accessible event guidelines: step-free routes, accessible restrooms, clear signage and an accessibility help desk. Let us know any specific requirement while registering, or contact OAE directly.",
+      "OAE follows IIT Delhi's accessible event guidelines: step-free routes, accessible restrooms, clear signage and an accessibility help desk. For any specific requirement, contact OAE directly before the fest.",
     confirmed: false,
   },
   {

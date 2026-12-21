@@ -69,10 +69,10 @@ export default function RegistrationSuccess({
                 <li className="flex gap-4 rounded-xl border border-white/10 bg-black/40 p-5 sm:col-span-2">
                     <ShieldCheck className="h-6 w-6 shrink-0 text-[#4ceaee]" aria-hidden="true" />
                     <span>
-                        <span className="block font-semibold text-white">Accessibility follow-up</span>
+                        <span className="block font-semibold text-white">Accessibility support</span>
                         <span className="mt-1 block text-sm leading-relaxed text-gray-300">
-                            If you asked for accessibility support, the Office of Accessible Education (OAE) team may
-                            contact you before the fest to confirm the arrangements.
+                            If you need any support during the fest, contact the Office of Accessible Education (OAE)
+                            team through the Contact page before the event so they can arrange it.
                         </span>
                     </span>
                 </li>
