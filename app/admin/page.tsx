@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AnnouncementsPanel from "@/components/admin/AnnouncementsPanel";
+import RegistrationAccessPanel from "@/components/admin/RegistrationAccessPanel";
 import OpsShell, { OpsAlert, OpsPanel } from "@/components/ops/OpsShell";
 import { PrimaryButton, SecondaryButton, SelectField, TextField } from "@/components/register/FormFields";
 import {
@@ -145,6 +146,8 @@ function AdminConsole() {
                     </SecondaryButton>
                 </div>
             </OpsPanel>
+
+            <RegistrationAccessPanel editionId={editionId} />
 
             <OpsPanel title="Invite organizer">
                 <TextField id="invite-email" label="Organizer Google email" type="email" value={inviteEmail} onChange={setInviteEmail} />

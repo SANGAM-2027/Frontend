@@ -302,6 +302,70 @@ export async function submitRegistration(
     return { ok: true, id: result.id };
 }
 
+/**
+ * `open`: registration is inside its window. `closed`: not yet open, or already closed.
+ * `unavailable`: online registration is switched off on the server.
+ */
+export type RegistrationAccessState = "open" | "closed" | "unavailable";
+
+export interface RegistrationAccess {
+    state: RegistrationAccessState;
+    registrationOpensAt: string | null;
+    registrationClosesAt: string | null;
+    /** `open` is true only when a submission of that type would be accepted now. */
+    types: { registrationType: RegistrationType; open: boolean }[];
+}
+
+export interface AdminRegistrationTypeAccess {
+    registrationType: RegistrationType;
+    isOpen: boolean;
+    /** No switch saved yet; the default applies (only individual open). */
+    isDefault: boolean;
+    updatedAt: string | null;
+    updatedByUserId: string | null;
+}
+
+export interface AdminRegistrationAccess {
+    editionId: string;
+    editionName: string;
+    editionStatus: string;
+    registrationOpensAt: string | null;
+    registrationClosesAt: string | null;
+    /** The edition is active and inside its registration window. */
+    windowOpen: boolean;
+    /** Online registration is switched on on the server. */
+    publicRegistrationEnabled: boolean;
+    types: AdminRegistrationTypeAccess[];
+}
+
+export type RegistrationAccessChange =
+    | { all: boolean }
+    | { types: Partial<Record<RegistrationType, boolean>> };
+
+/** Public: which registration types the form can submit right now. */
+export async function fetchRegistrationAccess(): Promise<RegistrationAccess> {
+    const result = await apiRequest<{ data: RegistrationAccess }>("/api/v1/registration-access", { csrf: false });
+    return result.data;
+}
+
+export async function getAdminRegistrationAccess(editionId: string): Promise<AdminRegistrationAccess> {
+    const result = await apiRequest<{ data: AdminRegistrationAccess }>(
+        `/api/v1/admin/editions/${encodeURIComponent(editionId)}/registration-access`,
+    );
+    return result.data;
+}
+
+export async function updateRegistrationAccess(
+    editionId: string,
+    change: RegistrationAccessChange,
+): Promise<AdminRegistrationAccess> {
+    const result = await apiRequest<{ data: AdminRegistrationAccess }>(
+        `/api/v1/admin/editions/${encodeURIComponent(editionId)}/registration-access`,
+        { method: "PATCH", body: change },
+    );
+    return result.data;
+}
+
 export const ANNOUNCEMENT_MAX_LENGTH = 280;
 
 export interface Announcement {

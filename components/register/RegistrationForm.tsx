@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Loader2, Plus, Trash2, AlertCircle } from "lucide-react";
-import { ApiError, newIdempotencyKey, submitRegistration } from "@/lib/api";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Loader2, Plus, Trash2, AlertCircle, Info } from "lucide-react";
+import {
+    ApiError,
+    fetchRegistrationAccess,
+    newIdempotencyKey,
+    submitRegistration,
+    type RegistrationAccess,
+} from "@/lib/api";
 import { publicEditionId } from "@/lib/api-config";
 import { fetchPublishedEvents } from "@/lib/competition";
+import { closedRegistrationTypes, closedTypeMessage, registrationAccessNotice } from "@/lib/registration-access";
 import {
     Checkbox,
     CheckboxGroup,
@@ -53,6 +60,37 @@ export default function RegistrationForm() {
     const [events, setEvents] = useState<RegisterEventOption[] | null>(() => (publicEditionId() ? null : []));
     const [eventsError, setEventsError] = useState<string | null>(() => (publicEditionId() ? null : EVENTS_UNAVAILABLE));
     const eventIds = useMemo(() => (events ?? []).map((e) => e.id), [events]);
+    // null until loaded. If it cannot load, nothing is blocked here; the server checks on submit.
+    const [access, setAccess] = useState<RegistrationAccess | null>(null);
+    const closedTypes = useMemo(() => closedRegistrationTypes(access), [access]);
+    const accessNotice = registrationAccessNotice(access);
+    const typeOptions = useMemo(
+        () =>
+            REGISTRATION_TYPES.map((t) =>
+                closedTypes.has(t.value) ? { ...t, label: `${t.label} (not open yet)` } : t,
+            ),
+        [closedTypes],
+    );
+
+    const loadAccess = useCallback(async () => {
+        try {
+            setAccess(await fetchRegistrationAccess());
+        } catch {
+            // Keep the last known status.
+        }
+    }, []);
+
+    useEffect(() => {
+        let cancelled = false;
+        fetchRegistrationAccess()
+            .then((status) => {
+                if (!cancelled) setAccess(status);
+            })
+            .catch(() => undefined);
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     useEffect(() => {
         const editionId = publicEditionId();
@@ -87,8 +125,8 @@ export default function RegistrationForm() {
     const isLast = stepIndex === steps.length - 1;
 
     const errors = useMemo(
-        () => (showErrors ? validateStep(step.id, form) : {}),
-        [showErrors, step.id, form],
+        () => (showErrors ? validateStep(step.id, form, closedTypes) : {}),
+        [showErrors, step.id, form, closedTypes],
     );
     const summary = useMemo(() => toSummary(errors, form, eventIds), [errors, form, eventIds]);
 
@@ -137,7 +175,7 @@ export default function RegistrationForm() {
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (submitting) return;
-        const stepErrors = validateStep(step.id, form);
+        const stepErrors = validateStep(step.id, form, closedTypes);
         if (Object.keys(stepErrors).length > 0) {
             if (showErrors) {
                 // Summary is already rendered; it updates live, so just move focus to it.
@@ -154,7 +192,7 @@ export default function RegistrationForm() {
         }
         // Final check over every step before sending.
         for (let i = 0; i < steps.length; i++) {
-            if (Object.keys(validateStep(steps[i].id, form)).length > 0) {
+            if (Object.keys(validateStep(steps[i].id, form, closedTypes)).length > 0) {
                 setStepIndex(i);
                 setShowErrors(true);
                 pendingFocus.current = "summary";
@@ -172,6 +210,8 @@ export default function RegistrationForm() {
         } catch (err) {
             if (err instanceof ApiError && err.status === 422) {
                 setSubmitError(err.message);
+                // The type or the registration window may have closed while the form was open.
+                void loadAccess();
             } else if (err instanceof ApiError && err.status === 429) {
                 setSubmitError(err.message);
             } else {
@@ -221,6 +261,16 @@ export default function RegistrationForm() {
             <form onSubmit={handleSubmit} noValidate aria-labelledby="reg-step-heading">
                 <ErrorSummary ref={summaryRef} errors={summary} />
 
+                {accessNotice && (
+                    <div
+                        role="status"
+                        className="mb-8 flex items-start gap-3 rounded-xl border-2 border-[#4ceaee] bg-cyan-950/40 p-4 text-white"
+                    >
+                        <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#4ceaee]" aria-hidden="true" />
+                        <p>{accessNotice}</p>
+                    </div>
+                )}
+
                 <h2
                     id="reg-step-heading"
                     ref={headingRef}
@@ -243,16 +293,29 @@ export default function RegistrationForm() {
 
                 <div className="space-y-8">
                     {step.id === "type" && (
-                        <RadioGroup
-                            id={F.registrationType}
-                            legend="How are you registering?"
-                            largeLegend
-                            columns={1}
-                            options={REGISTRATION_TYPES}
-                            value={form.registrationType}
-                            onChange={(v) => update("registrationType", v as FormState["registrationType"])}
-                            error={errors[F.registrationType]}
-                        />
+                        <>
+                            <RadioGroup
+                                id={F.registrationType}
+                                legend="How are you registering?"
+                                largeLegend
+                                columns={1}
+                                options={typeOptions}
+                                value={form.registrationType}
+                                onChange={(v) => update("registrationType", v as FormState["registrationType"])}
+                                error={errors[F.registrationType]}
+                            />
+                            <div role="status" aria-live="polite">
+                                {form.registrationType &&
+                                    closedTypes.has(form.registrationType) &&
+                                    !errors[F.registrationType] &&
+                                    !accessNotice && (
+                                        <p className="flex items-start gap-2 rounded-xl border border-[#4ceaee]/60 bg-cyan-950/40 p-4 text-white">
+                                            <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#4ceaee]" aria-hidden="true" />
+                                            <span>{closedTypeMessage(typeLabel ?? form.registrationType)}</span>
+                                        </p>
+                                    )}
+                            </div>
+                        </>
                     )}
 
                     {step.id === "personal" && (

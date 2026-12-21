@@ -4,6 +4,7 @@ import type {
     RegistrationPayload,
     RegistrationType,
 } from "@/lib/api";
+import { closedTypeMessage } from "@/lib/registration-access";
 import type { SummaryError } from "./FormFields";
 import { optionId } from "./FormFields";
 
@@ -177,12 +178,17 @@ export function memberFieldId(key: string, field: "name" | "age" | "disability")
 /** Errors keyed by field id, in display order. */
 export type Errors = Record<string, string>;
 
-export function validateStep(step: StepId, s: FormState): Errors {
+/** `closedTypes` lists registration types the server is not accepting right now. */
+export function validateStep(step: StepId, s: FormState, closedTypes: ReadonlySet<RegistrationType> = new Set()): Errors {
     const e: Errors = {};
     const F = FIELD_IDS;
     switch (step) {
         case "type":
             if (!s.registrationType) e[F.registrationType] = "Choose a registration type.";
+            else if (closedTypes.has(s.registrationType)) {
+                const label = REGISTRATION_TYPES.find((t) => t.value === s.registrationType)?.label ?? s.registrationType;
+                e[F.registrationType] = closedTypeMessage(label);
+            }
             break;
         case "personal":
             if (!s.fullName.trim()) e[F.fullName] = "Enter your full name.";
