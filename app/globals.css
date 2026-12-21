@@ -198,6 +198,44 @@
   box-shadow: none;
 }
 
+/* The tab bar sits on the bottom edge, so its focus ring is drawn inside each tab. */
+.mobile-tab-bar a:focus-visible {
+  outline-offset: -4px;
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+/* --- Native app feel (phones and the Android TWA) ------------------------ */
+a,
+button,
+summary,
+[role="button"],
+[role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Installed app only: the browser keeps pull-to-refresh, the TWA loses the bounce. */
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Long-pressing a control should not select its label. Form fields and body
+   text stay selectable. */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  summary,
+  [role="button"],
+  [role="tab"],
+  header a,
+  nav a {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
 /* --- Text size (A- / A / A+) ------------------------------------------- */
 /* Tailwind sizes are rem-based, so scaling the root scales the page. */
 html[data-a11y-text="0"] { font-size: 87.5%; }

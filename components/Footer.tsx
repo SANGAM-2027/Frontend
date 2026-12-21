@@ -5,9 +5,9 @@ import { site } from "@/lib/data";
 import SafeImage from "./SafeImage";
 import { IITD_LOGO, SANGAM_LOGO } from "./brand";
 
-const Footer = () => {
+const Footer = ({ className }: { className?: string }) => {
     return (
-        <footer className="relative text-white py-16 mt-auto overflow-hidden">
+        <footer className={`relative text-white py-16 mt-auto overflow-hidden ${className ?? ""}`}>
             {/* Background Image (decorative) */}
             <div className="a11y-decor absolute inset-0 w-full h-full z-0" aria-hidden="true">
                 <Image

@@ -110,7 +110,7 @@ export default function AnnouncementMarquee() {
             role="region"
             aria-label="Announcements"
             data-paused={paused ? "true" : undefined}
-            className="announcement-bar fixed inset-x-0 top-0 z-[60] flex items-center gap-2 border-b border-cyan-400/40 bg-black px-3 py-1.5 text-sm text-white sm:gap-3 sm:px-4"
+            className="announcement-bar fixed inset-x-0 top-0 z-[60] flex items-center gap-2 border-b border-cyan-400/40 bg-black px-3 py-1 md:py-1.5 text-sm text-white sm:gap-3 sm:px-4"
         >
             <span
                 aria-hidden="true"
@@ -118,7 +118,7 @@ export default function AnnouncementMarquee() {
             />
             <Megaphone className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
 
-            <div className="relative min-w-0 flex-1 overflow-hidden py-1">
+            <div className="relative min-w-0 flex-1 overflow-hidden py-0.5 md:py-1">
                 <ul className="announcement-static">
                     {visible.map((item) => (
                         <li key={item.id}>{item.message}</li>

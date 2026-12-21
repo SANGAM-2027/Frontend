@@ -124,7 +124,7 @@ export default function AccessibilityToolbar() {
     return (
         <>
         <ReadingAids mask={settings.readingMask} guide={settings.readingGuide} />
-        <div className="a11y-toolbar fixed bottom-4 left-4 z-[70] font-sans" data-a11y-toolbar>
+        <div className="a11y-toolbar fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-4 left-4 z-[70] font-sans" data-a11y-toolbar>
             <button
                 ref={buttonRef}
                 type="button"
@@ -145,7 +145,7 @@ export default function AccessibilityToolbar() {
                 aria-modal="false"
                 aria-labelledby={headingId}
                 hidden={!open}
-                className="absolute bottom-16 left-0 w-[min(20rem,calc(100vw-2rem))] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-white/30 bg-neutral-950 p-4 text-white shadow-2xl shadow-black/70"
+                className="absolute bottom-16 left-0 w-[min(20rem,calc(100vw-2rem))] max-h-[calc(100dvh-var(--announcement-h,0px)-11rem-env(safe-area-inset-bottom))] md:max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-white/30 bg-neutral-950 p-4 text-white shadow-2xl shadow-black/70"
             >
                 <div className="mb-3 flex items-center justify-between">
                     <h2 id={headingId} className="text-base font-bold">

@@ -60,7 +60,7 @@ export default function Navbar() {
         <>
             <header
                 style={{ top: "var(--announcement-h, 0px)" }}
-                className="fixed font-ethnocentric top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-8 py-4 backdrop-blur-md bg-black/20">
+                className="fixed font-ethnocentric top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-8 py-2 md:py-4 backdrop-blur-md bg-black/20">
                 {/* Left Logo */}
                 <motion.div
                     className="flex items-center gap-3 h-10 md:h-12 relative z-50"
@@ -77,18 +77,19 @@ export default function Navbar() {
                             className="object-contain"
                         />
                     </Link>
+                    {/* Phones show the centred SANGAM 27 logo instead. */}
                     <Image
                         src="/logos/sangam_header_logo.png"
                         alt="Sangam logo"
                         width={318}
                         height={256}
-                        className="h-full w-auto object-contain shrink-0"
+                        className="hidden md:block h-full w-auto object-contain shrink-0"
                     />
                 </motion.div>
 
                 {/* Mobile Center Logo */}
                 <motion.div
-                    className="nav-compact-block xl:hidden w-16 h-16 absolute left-1/2 top-1/2"
+                    className="nav-compact-block xl:hidden w-12 h-12 md:w-16 md:h-16 absolute left-1/2 top-1/2"
                     style={{ x: "-50%", y: "-50%" }}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -106,7 +107,7 @@ export default function Navbar() {
                     </Link>
                 </motion.div>
                 {/* Keeps the header as tall as the absolutely centred logo. */}
-                <div className="nav-compact-block xl:hidden w-0 h-16" aria-hidden="true" />
+                <div className="nav-compact-block xl:hidden w-0 h-12 md:h-16" aria-hidden="true" />
 
                 {/* Hamburger Menu Button - Mobile Only */}
                 <button
@@ -234,8 +235,7 @@ export default function Navbar() {
                             id="mobile-menu"
                             ref={drawerRef}
                             aria-label="Main"
-                            style={{ paddingTop: "calc(6rem + var(--announcement-h, 0px))" }}
-                            className="fixed top-0 right-0 z-40 h-[100dvh] max-h-[100dvh] w-64 max-w-[85vw] bg-black/95 border-l border-white/10 nav-compact-flex xl:hidden flex flex-col"
+                            className="fixed top-0 right-0 z-40 pt-[calc(4rem+var(--announcement-h,0px))] md:pt-[calc(6rem+var(--announcement-h,0px))] h-[100dvh] max-h-[100dvh] w-64 max-w-[85vw] bg-black/95 border-l border-white/10 nav-compact-flex xl:hidden flex flex-col"
                             initial={{ x: "100%" }}
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}
