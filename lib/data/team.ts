@@ -6,6 +6,8 @@ export type TeamGroup = "leadership" | "faculty" | "oae-staff" | "student-coordi
 export interface TeamMember {
   name: string;
   role: string;
+  /** Academic department, shown as a line under the role. */
+  department?: string;
   group: TeamGroup;
   /** Path under public/, or null until a photo is supplied. */
   image: string | null;
@@ -20,7 +22,7 @@ export const teamGroupLabels: Record<TeamGroup, string> = {
   leadership: "Leadership",
   faculty: "Faculty Advisors",
   "oae-staff": "Office of Accessible Education",
-  "student-coordinators": "Student Coordinators",
+  "student-coordinators": "Student Organising Team",
 };
 
 export const teamGroupOrder: TeamGroup[] = [
@@ -41,8 +43,9 @@ export const team: TeamMember[] = [
     confirmed: true,
   },
   {
-    name: "Prof. Sujin Babu",
+    name: "Prof. Sujin B. Babu",
     role: "Faculty Advisor, OAE",
+    department: "Department of Physics",
     group: "faculty",
     image: null,
     confirmed: true,
@@ -50,6 +53,7 @@ export const team: TeamMember[] = [
   {
     name: "Prof. Gourab Kar",
     role: "Faculty Advisor, OAE",
+    department: "Department of Design",
     group: "faculty",
     image: null,
     confirmed: true,

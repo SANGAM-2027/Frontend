@@ -90,6 +90,11 @@ function MemberCard({ member, size }: { member: TeamMember; size: Size }) {
                             <p className={`text-neutral-300 mt-1 text-wrap ${lg ? "text-xs" : "sm:text-xs text-[11px]"}`}>
                                 {member.role}
                             </p>
+                            {member.department && (
+                                <p className={`text-neutral-400 mt-0.5 text-wrap ${lg ? "text-xs" : "sm:text-xs text-[11px]"}`}>
+                                    {member.department}
+                                </p>
+                            )}
                         </div>
                         <SocialLinks member={member} size={lg ? 18 : 14} gap={lg ? "gap-3" : "gap-2"} />
                     </div>
