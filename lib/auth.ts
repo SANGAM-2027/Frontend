@@ -13,6 +13,9 @@ export interface ParticipantLink {
     participantId: string;
     displayName: string;
     registrationReference: string | null;
+    /** individual | team | official | escort | volunteer; null or absent when not registered. */
+    registrationType?: string | null;
+    teamName?: string | null;
     relationship: string;
 }
 

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import OpsShell, { OpsAlert, OpsPanel } from "@/components/ops/OpsShell";
 import { SelectField } from "@/components/register/FormFields";
 import { useAuth } from "@/components/auth/AuthProvider";
+import RegistrationTypeBadge from "@/components/auth/RegistrationTypeBadge";
 import { ApiError } from "@/lib/api";
 import { apiRequest } from "@/lib/api";
 import { fetchCurrentQr } from "@/lib/auth";
@@ -106,26 +107,31 @@ function AthletePortal() {
                     />
                 )}
                 {selected ? (
-                    <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-                        <div>
-                            <dt className="text-sm text-gray-400">Name</dt>
-                            <dd className="text-lg">{selected.displayName}</dd>
+                    <div>
+                        <div className="mt-4 flex flex-wrap items-center gap-3">
+                            <p className="text-2xl font-semibold">{selected.displayName}</p>
+                            <RegistrationTypeBadge type={selected.registrationType} teamName={selected.teamName} />
                         </div>
-                        <div>
-                            <dt className="text-sm text-gray-400">Registration reference</dt>
-                            <dd className="font-mono text-lg">{selected.registrationReference ?? "Not linked"}</dd>
-                        </div>
-                        <div>
-                            <dt className="text-sm text-gray-400">Status</dt>
-                            <dd>{status}</dd>
-                        </div>
-                        <div>
-                            <dt className="text-sm text-gray-400">Sangam ID</dt>
-                            <dd>{sangamHint}</dd>
-                        </div>
-                    </dl>
+                        <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <dt className="text-sm text-gray-400">Registration reference</dt>
+                                <dd className="font-mono text-lg">{selected.registrationReference ?? "Not linked"}</dd>
+                            </div>
+                            <div>
+                                <dt className="text-sm text-gray-400">Status</dt>
+                                <dd>{status}</dd>
+                            </div>
+                            <div>
+                                <dt className="text-sm text-gray-400">Sangam ID</dt>
+                                <dd>{sangamHint}</dd>
+                            </div>
+                        </dl>
+                    </div>
                 ) : (
-                    <p>{status}</p>
+                    <div className="space-y-3">
+                        <RegistrationTypeBadge type={null} />
+                        <p>{status}</p>
+                    </div>
                 )}
                 <p className="mt-6">
                     <Link

@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import RegistrationTypeBadge from "@/components/auth/RegistrationTypeBadge";
 import { PrimaryButton, SecondaryButton } from "@/components/register/FormFields";
-import { homePathFor } from "@/lib/auth";
+import { hasRole, homePathFor } from "@/lib/auth";
 
 export default function AccountPage() {
     const { account, loading, logout } = useAuth();
@@ -36,14 +37,22 @@ export default function AccountPage() {
                         </li>
                     ))}
                 </ul>
+                {account.participantLinks.length === 0 && hasRole(account, "participant") && (
+                    <p className="mt-6">
+                        <RegistrationTypeBadge type={null} />
+                    </p>
+                )}
                 {account.participantLinks.length > 0 && (
                     <div className="mt-6">
                         <h2 className="text-lg font-semibold">Linked registrations</h2>
                         <ul className="mt-3 space-y-2">
                             {account.participantLinks.map((link) => (
-                                <li key={link.participantId}>
-                                    {link.displayName}
-                                    {link.registrationReference ? ` · ${link.registrationReference}` : ""}
+                                <li key={link.participantId} className="flex flex-wrap items-center gap-3">
+                                    <span>
+                                        {link.displayName}
+                                        {link.registrationReference ? ` · ${link.registrationReference}` : ""}
+                                    </span>
+                                    <RegistrationTypeBadge type={link.registrationType} teamName={link.teamName} />
                                 </li>
                             ))}
                         </ul>

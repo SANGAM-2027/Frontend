@@ -394,6 +394,10 @@ html.a11y-big-cursor :is(a, button, summary, [role="button"], input, select, lab
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l17 10-7 1.5L9.5 21z' fill='yellow' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") 6 4, pointer !important;
 }
 
+/* Profile registration-type badge: keep an opaque fill and a strong outline. */
+html.a11y-high-contrast .registration-badge { background-color: #000 !important; border-color: #ffff00 !important; }
+html.a11y-light body .registration-badge:not(svg):not(svg *):not([data-a11y-toolbar] *) { background-color: #fff !important; border-color: #111 !important; }
+
 /* Overlay panels must stay opaque, or the card underneath would show through. */
 html.a11y-high-contrast .a11y-panel-solid { background-color: #000 !important; }
 /* Dark gradient fills (e.g. initials avatars) would hide dark text. */
