@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Geist, Geist_Mono } from "next/font/google";
 import localFont from 'next/font/local'
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
+import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
 import { A11Y_INIT_SCRIPT } from "@/components/a11y/constants";
-import { SANGAM_LOGO, SITE_URL } from "@/components/brand";
+import { APPLE_TOUCH_ICON, SANGAM_LOGO, SITE_URL, THEME_COLOR } from "@/components/brand";
 
 
 const ethnocentric = localFont({
@@ -46,10 +47,21 @@ export const metadata: Metadata = {
   },
   description:
     "Official website of Sangam, IIT Delhi's inclusive sports fest for athletes with disabilities, organised with the Office of Accessible Education (OAE).",
+  applicationName: "SANGAM 27",
+  // The web app manifest comes from app/manifest.ts; Next.js links it automatically.
   icons: {
     icon: SANGAM_LOGO,
-    apple: "/sangam/logos/sangam_mark_512.png",
+    apple: APPLE_TOUCH_ICON,
   },
+  appleWebApp: {
+    capable: true,
+    title: "SANGAM 27",
+    statusBarStyle: "black",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
 };
 
 export default function RootLayout({
@@ -71,6 +83,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SiteChrome>{children}</SiteChrome>
+        <ServiceWorkerRegistrar />
       </body>
     </html>
   );
