@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.sangamiitd.sangam",
+        "sha256_cert_fingerprints": ["5D:59:0E:A5:D9:8C:8E:21:62:2B:20:7F:4F:93:B4:D2:A6:50:ED:6F:13:AC:1C:16:58:EA:9D:84:AD:D2:67:3E"]
+      }
+    }]
