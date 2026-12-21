@@ -52,7 +52,9 @@ export default function Navbar() {
 
     return (
         <>
-            <header className="fixed font-ethnocentric top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-8 py-4 backdrop-blur-md bg-black/20">
+            <header
+                style={{ top: "var(--announcement-h, 0px)" }}
+                className="fixed font-ethnocentric top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-8 py-4 backdrop-blur-md bg-black/20">
                 {/* Left Logo */}
                 <motion.div
                     className="flex items-center gap-3 h-10 md:h-12 relative z-50"
@@ -226,6 +228,7 @@ export default function Navbar() {
                             id="mobile-menu"
                             ref={drawerRef}
                             aria-label="Main"
+                            style={{ paddingTop: "calc(6rem + var(--announcement-h, 0px))" }}
                             className="fixed top-0 right-0 z-40 h-full w-64 bg-black/95 border-l border-white/10 nav-compact-flex xl:hidden pt-24 px-6 flex flex-col gap-6"
                             initial={{ x: "100%" }}
                             animate={{ x: 0 }}

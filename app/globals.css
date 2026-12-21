@@ -398,3 +398,72 @@ html.a11y-big-cursor :is(a, button, summary, [role="button"], input, select, lab
 html.a11y-high-contrast .a11y-panel-solid { background-color: #000 !important; }
 /* Dark gradient fills (e.g. initials avatars) would hide dark text. */
 html.a11y-light body :is([class*="bg-gradient-to-br"]):not([data-a11y-toolbar] *) { background-image: none !important; background-color: #fff !important; }
+
+/* --- Announcement bar ------------------------------------------------------
+   components/AnnouncementMarquee sets --announcement-h on <html> while it is
+   shown; the fixed navbar and the page content move down by that much. */
+#main-content { padding-top: var(--announcement-h, 0px); }
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Each copy is at least as wide as the screen, so the loop never shows a gap. */
+.announcement-copy {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-width: 100vw;
+  white-space: nowrap;
+}
+
+.announcement-bar:hover .announcement-track,
+.announcement-bar:focus-within .announcement-track,
+.announcement-bar[data-paused] .announcement-track {
+  animation-play-state: paused;
+}
+
+/* Screen readers read this list; the moving copy is aria-hidden. */
+.announcement-static {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-marquee,
+  .announcement-pause { display: none !important; }
+  .announcement-static {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+html.a11y-reduce-motion .announcement-marquee,
+html.a11y-reduce-motion .announcement-pause { display: none !important; }
+html.a11y-reduce-motion .announcement-static {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}

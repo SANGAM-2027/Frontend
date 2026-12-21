@@ -302,6 +302,66 @@ export async function submitRegistration(
     return { ok: true, id: result.id };
 }
 
+export const ANNOUNCEMENT_MAX_LENGTH = 280;
+
+export interface Announcement {
+    id: string;
+    message: string;
+    /** ISO timestamp, or null when the announcement does not expire. */
+    expiresAt: string | null;
+    createdAt: string;
+}
+
+export type AnnouncementStatus = "active" | "inactive" | "expired";
+
+export interface AdminAnnouncement extends Announcement {
+    isActive: boolean;
+    status: AnnouncementStatus;
+    createdByUserId: string | null;
+    updatedAt: string;
+}
+
+export interface AnnouncementInput {
+    message: string;
+    isActive?: boolean;
+    /** ISO timestamp with offset; must be in the future. */
+    expiresAt?: string | null;
+}
+
+/** Public: what the marquee shows right now, newest first. */
+export async function fetchActiveAnnouncements(): Promise<Announcement[]> {
+    const result = await apiRequest<{ data: Announcement[] }>("/api/v1/announcements/active", { csrf: false });
+    return Array.isArray(result?.data) ? result.data : [];
+}
+
+export async function listAdminAnnouncements(): Promise<AdminAnnouncement[]> {
+    const result = await apiRequest<{ data: AdminAnnouncement[] }>("/api/v1/admin/announcements");
+    return result.data;
+}
+
+export async function createAnnouncement(input: AnnouncementInput): Promise<AdminAnnouncement> {
+    const result = await apiRequest<{ data: AdminAnnouncement }>("/api/v1/admin/announcements", {
+        method: "POST",
+        body: input,
+    });
+    return result.data;
+}
+
+export async function updateAnnouncement(
+    id: string,
+    changes: Partial<AnnouncementInput>,
+): Promise<AdminAnnouncement> {
+    const result = await apiRequest<{ data: AdminAnnouncement }>(
+        `/api/v1/admin/announcements/${encodeURIComponent(id)}`,
+        { method: "PATCH", body: changes },
+    );
+    return result.data;
+}
+
+export async function deleteAnnouncement(id: string): Promise<void> {
+    await apiRequest<void>(`/api/v1/admin/announcements/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
 export async function submitContact(data: ContactPayload): Promise<ContactResponse> {
     const result = await apiRequest<ContactResponse>("/contact", {
         method: "POST",

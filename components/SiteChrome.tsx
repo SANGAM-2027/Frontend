@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import AnnouncementMarquee from "@/components/AnnouncementMarquee";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SportsLoader from "@/components/ui/Loader";
@@ -24,6 +25,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         <MotionPreferences>
             <AuthProvider>
                 {!operational && <SportsLoader />}
+                <AnnouncementMarquee />
                 <Navbar />
                 <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
                     {children}

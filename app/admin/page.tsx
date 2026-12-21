@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import AnnouncementsPanel from "@/components/admin/AnnouncementsPanel";
 import OpsShell, { OpsAlert, OpsPanel } from "@/components/ops/OpsShell";
 import { PrimaryButton, SecondaryButton, SelectField, TextField } from "@/components/register/FormFields";
 import {
@@ -120,6 +121,8 @@ function AdminConsole() {
         <>
             {error && <OpsAlert tone="error">{error}</OpsAlert>}
             {status && <OpsAlert tone="status">{status}</OpsAlert>}
+
+            <AnnouncementsPanel />
 
             <OpsPanel title="Edition">
                 <div className="grid gap-4 md:grid-cols-2">
