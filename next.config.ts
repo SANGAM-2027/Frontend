@@ -11,8 +11,6 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_API_URL: apiUrl,
   },
-  // The About page is now part of the Team page.
-  redirects: async () => [{ source: "/about", destination: "/team#about", permanent: false }],
   // The dev-only "N" badge sits bottom-left, on top of the accessibility button.
   devIndicators: false,
   images: { qualities: [75, 100] },

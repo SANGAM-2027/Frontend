@@ -37,6 +37,7 @@ export default function Navbar() {
 
     const navItemsLeft = [
         { name: "HOME", href: "/" },
+        { name: "ABOUT", href: "/about" },
         { name: "GALLERY", href: "/gallery" },
         { name: "EVENTS", href: "/events" },
     ];
@@ -79,7 +80,7 @@ export default function Navbar() {
 
                 {/* Mobile Center Logo */}
                 <motion.div
-                    className="nav-compact-block lg:hidden w-16 h-16 absolute left-1/2 top-1/2"
+                    className="nav-compact-block xl:hidden w-16 h-16 absolute left-1/2 top-1/2"
                     style={{ x: "-50%", y: "-50%" }}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -97,13 +98,13 @@ export default function Navbar() {
                     </Link>
                 </motion.div>
                 {/* Keeps the header as tall as the absolutely centred logo. */}
-                <div className="nav-compact-block lg:hidden w-0 h-16" aria-hidden="true" />
+                <div className="nav-compact-block xl:hidden w-0 h-16" aria-hidden="true" />
 
                 {/* Hamburger Menu Button - Mobile Only */}
                 <button
                     ref={menuButtonRef}
                     type="button"
-                    className="nav-compact-flex lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 z-50"
+                    className="nav-compact-flex xl:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 z-50"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                     aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isMenuOpen}
@@ -117,13 +118,13 @@ export default function Navbar() {
                 {/* Desktop Navigation Container */}
                 <motion.nav
                     aria-label="Main"
-                    className="nav-wide hidden lg:grid w-max absolute left-1/2 -translate-x-1/2 grid-cols-[1fr_auto_1fr] items-center gap-4"
+                    className="nav-wide hidden xl:grid w-max absolute left-1/2 -translate-x-1/2 grid-cols-[1fr_auto_1fr] items-center gap-4"
                     initial={{ opacity: 0, y: -30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
                 >
                     {/* Left Nav Pill */}
-                    <div className="flex w-full items-center justify-center bg-white/5 border border-white/10 backdrop-blur-md rounded-full px-4 xl:px-8 py-4">
+                    <div className="flex w-full items-center justify-center bg-white/5 border border-white/10 backdrop-blur-md rounded-full px-6 2xl:px-8 py-4">
                         {navItemsLeft.map((item, index) => {
                             const isActive = pathname === item.href;
                             return (
@@ -131,7 +132,7 @@ export default function Navbar() {
                                     key={item.name}
                                     href={item.href}
                                     aria-current={isActive ? "page" : undefined}
-                                    className={`group relative overflow-hidden inline-block text-sm font-medium tracking-wide ${index < navItemsLeft.length - 1 ? "mr-4 xl:mr-6" : ""}`}
+                                    className={`group relative overflow-hidden inline-block text-sm font-medium tracking-wide ${index < navItemsLeft.length - 1 ? "mr-4 2xl:mr-6" : ""}`}
                                 >
                                     <span className={`block transition-transform duration-300 ease-out group-hover:-translate-y-full ${isActive ? "text-cyan-400" : "text-white/80"}`}>
                                         {item.name}
@@ -165,7 +166,7 @@ export default function Navbar() {
                     </div>
 
                     {/* Right Nav Pill */}
-                    <div className="flex w-full items-center justify-center bg-white/5 border border-white/10 backdrop-blur-md rounded-full px-4 xl:px-8 py-4">
+                    <div className="flex w-full items-center justify-center bg-white/5 border border-white/10 backdrop-blur-md rounded-full px-6 2xl:px-8 py-4">
                         {navItemsRight.map((item, index) => {
                             const isActive = pathname === item.href;
                             const isExternal = item.href.startsWith("http");
@@ -176,7 +177,7 @@ export default function Navbar() {
                                     target={isExternal ? "_blank" : undefined}
                                     rel={isExternal ? "noopener noreferrer" : undefined}
                                     aria-current={isActive ? "page" : undefined}
-                                    className={`group relative overflow-hidden inline-block text-sm font-medium tracking-wide ${index < navItemsRight.length - 1 ? "mr-4 xl:mr-6" : ""}`}
+                                    className={`group relative overflow-hidden inline-block text-sm font-medium tracking-wide ${index < navItemsRight.length - 1 ? "mr-4 2xl:mr-6" : ""}`}
                                 >
                                     <span className={`block transition-transform duration-300 ease-out group-hover:-translate-y-full ${isActive ? "text-cyan-400" : "text-white/80"}`}>
                                         {item.name}
@@ -196,7 +197,7 @@ export default function Navbar() {
                     </div>
                 </motion.nav>
 
-                <div className="nav-wide hidden lg:flex items-center">
+                <div className="nav-wide hidden xl:flex items-center">
                     <Link
                         href={accountHref}
                         className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-4 text-sm tracking-wide text-white hover:border-[#4ceaee] hover:text-[#4ceaee]"
@@ -212,7 +213,7 @@ export default function Navbar() {
                     <>
                         {/* Backdrop */}
                         <motion.div
-                            className="nav-compact-block fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+                            className="nav-compact-block fixed inset-0 z-40 bg-black/60 backdrop-blur-sm xl:hidden"
                             aria-hidden="true"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
@@ -225,7 +226,7 @@ export default function Navbar() {
                             id="mobile-menu"
                             ref={drawerRef}
                             aria-label="Main"
-                            className="fixed top-0 right-0 z-40 h-full w-64 bg-black/95 border-l border-white/10 nav-compact-flex lg:hidden pt-24 px-6 flex flex-col gap-6"
+                            className="fixed top-0 right-0 z-40 h-full w-64 bg-black/95 border-l border-white/10 nav-compact-flex xl:hidden pt-24 px-6 flex flex-col gap-6"
                             initial={{ x: "100%" }}
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}

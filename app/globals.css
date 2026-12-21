@@ -334,17 +334,21 @@ html.a11y-high-contrast [data-a11y-toolbar] [role="dialog"] {
 
 /* Larger text makes the desktop navbar wider, so keep the hamburger menu on
    screens where it would collide with the IIT Delhi logo. */
-@media (min-width: 1024px) and (max-width: 1279.98px) {
+@media (min-width: 1280px) and (max-width: 1535.98px) {
   html[data-a11y-text="2"] .nav-wide { display: none !important; }
   html[data-a11y-text="2"] .nav-compact-block { display: block !important; }
   html[data-a11y-text="2"] .nav-compact-flex { display: flex !important; }
 }
 
-@media (min-width: 1024px) and (max-width: 1535.98px) {
-  html:is([data-a11y-text="3"], [data-a11y-text="4"]) .nav-wide { display: none !important; }
-  html:is([data-a11y-text="3"], [data-a11y-text="4"]) .nav-compact-block { display: block !important; }
-  html:is([data-a11y-text="3"], [data-a11y-text="4"]) .nav-compact-flex { display: flex !important; }
+@media (min-width: 1280px) and (max-width: 1919.98px) {
+  html[data-a11y-text="3"] .nav-wide { display: none !important; }
+  html[data-a11y-text="3"] .nav-compact-block { display: block !important; }
+  html[data-a11y-text="3"] .nav-compact-flex { display: flex !important; }
 }
+
+html[data-a11y-text="4"] .nav-wide { display: none !important; }
+html[data-a11y-text="4"] .nav-compact-block { display: block !important; }
+html[data-a11y-text="4"] .nav-compact-flex { display: flex !important; }
 
 /* --- Letter spacing and line height --------------------------------------- */
 html[data-a11y-letter="1"] body * { letter-spacing: 1px !important; }
