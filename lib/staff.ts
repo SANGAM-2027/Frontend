@@ -124,6 +124,28 @@ export async function listEligibilityQueue(
     return apiRequest(`/api/v1/organizer/editions/${editionId}/registrations`, { query });
 }
 
+/** Every registration row for the edition, following cursors until the API reports no more pages. */
+export async function listAllEligibility(
+    editionId: string,
+    query?: { eligibility?: string; registrationType?: string },
+): Promise<EligibilityRow[]> {
+    const rows: EligibilityRow[] = [];
+    const seen = new Set<string>();
+    let cursor: string | null = null;
+    do {
+        const result: { data: EligibilityRow[]; page: PageInfo } = await listEligibilityQueue(editionId, {
+            ...query,
+            limit: 100,
+            cursor: cursor ?? undefined,
+        });
+        rows.push(...result.data);
+        if (!result.page.hasMore || !result.page.nextCursor || seen.has(result.page.nextCursor)) break;
+        seen.add(result.page.nextCursor);
+        cursor = result.page.nextCursor;
+    } while (cursor);
+    return rows;
+}
+
 export async function decideEligibility(
     registrationId: string,
     participantId: string,

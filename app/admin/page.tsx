@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import AnnouncementsPanel from "@/components/admin/AnnouncementsPanel";
-import RegistrationAccessPanel from "@/components/admin/RegistrationAccessPanel";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import OpsShell, { OpsAlert, OpsPanel } from "@/components/ops/OpsShell";
 import { PrimaryButton, SecondaryButton, SelectField, TextField } from "@/components/register/FormFields";
 import {
     createEdition,
     decideEligibility,
     inviteStaff,
-    listEligibilityQueue,
+    listAllEligibility,
     type EligibilityRow,
 } from "@/lib/staff";
 
@@ -30,7 +28,10 @@ function AdminConsole() {
     const [inviteEmail, setInviteEmail] = useState("");
     const [inviteLink, setInviteLink] = useState<string | null>(null);
     const [eligibility, setEligibility] = useState("");
+    const [search, setSearch] = useState("");
     const [rows, setRows] = useState<EligibilityRow[]>([]);
+    const [loaded, setLoaded] = useState(false);
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [status, setStatus] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -45,23 +46,35 @@ function AdminConsole() {
         sessionStorage.setItem(EDITION_STORAGE, id);
     }
 
-    async function loadQueue(id = editionId) {
+    const loadQueue = useCallback(async (id: string) => {
         if (!id) return;
-        setBusy(true);
+        setLoading(true);
         setError(null);
         try {
-            const result = await listEligibilityQueue(id, {
-                eligibility: eligibility || undefined,
-                limit: 50,
-            });
-            setRows(result.data);
-            setStatus(`${result.data.length} registration row${result.data.length === 1 ? "" : "s"} loaded.`);
+            setRows(await listAllEligibility(id));
+            setLoaded(true);
         } catch (err) {
             setError(err instanceof Error ? err.message : "Could not load registrations.");
         } finally {
-            setBusy(false);
+            setLoading(false);
         }
-    }
+    }, []);
+
+    useEffect(() => {
+        if (/^[0-9a-f-]{36}$/i.test(editionId)) void loadQueue(editionId);
+    }, [editionId, loadQueue]);
+
+    const visibleRows = useMemo(() => {
+        const term = search.trim().toLowerCase();
+        return rows.filter(
+            (row) =>
+                (!eligibility || row.eligibility === eligibility) &&
+                (!term ||
+                    row.displayName.toLowerCase().includes(term) ||
+                    row.registrationReference.toLowerCase().includes(term) ||
+                    (row.sangamId ?? "").toLowerCase().includes(term)),
+        );
+    }, [rows, eligibility, search]);
 
     async function onCreateEdition() {
         setBusy(true);
@@ -105,7 +118,19 @@ function AdminConsole() {
                 expectedStatus: row.eligibility,
                 reasonCode: decision === "eligible" ? "admin_review" : "not_eligible",
             });
-            await loadQueue();
+            setRows((current) =>
+                current.map((item) =>
+                    item.registrationId === row.registrationId && item.participantId === row.participantId
+                        ? {
+                              ...item,
+                              eligibility: result.data.eligibility,
+                              sangamId: result.data.sangamId,
+                              qrCredentialStatus: result.data.qrCredentialStatus,
+                              decidedAt: result.data.decidedAt,
+                          }
+                        : item,
+                ),
+            );
             setStatus(
                 result.data.sangamId
                     ? `${row.displayName} is ${result.data.eligibility}. Sangam ID ${result.data.sangamId}.`
@@ -123,8 +148,6 @@ function AdminConsole() {
             {error && <OpsAlert tone="error">{error}</OpsAlert>}
             {status && <OpsAlert tone="status">{status}</OpsAlert>}
 
-            <AnnouncementsPanel />
-
             <OpsPanel title="Edition">
                 <div className="grid gap-4 md:grid-cols-2">
                     <TextField id="edition-key" label="Edition key" value={editionKey} onChange={setEditionKey} />
@@ -141,13 +164,15 @@ function AdminConsole() {
                     <PrimaryButton type="button" disabled={busy} onClick={() => void onCreateEdition()}>
                         Create edition
                     </PrimaryButton>
-                    <SecondaryButton type="button" disabled={busy || !editionId} onClick={() => void loadQueue()}>
-                        Load registrations
+                    <SecondaryButton
+                        type="button"
+                        disabled={busy || loading || !editionId}
+                        onClick={() => void loadQueue(editionId)}
+                    >
+                        {loading ? "Loading registrations…" : "Reload registrations"}
                     </SecondaryButton>
                 </div>
             </OpsPanel>
-
-            <RegistrationAccessPanel editionId={editionId} />
 
             <OpsPanel title="Invite organizer">
                 <TextField id="invite-email" label="Organizer Google email" type="email" value={inviteEmail} onChange={setInviteEmail} />
@@ -163,23 +188,39 @@ function AdminConsole() {
                 )}
             </OpsPanel>
 
-            <OpsPanel title="Eligibility queue">
-                <SelectField
-                    id="eligibility-filter"
-                    label="Eligibility"
-                    optional
-                    value={eligibility}
-                    onChange={setEligibility}
-                    options={[
-                        { value: "pending", label: "Pending" },
-                        { value: "eligible", label: "Eligible" },
-                        { value: "denied", label: "Denied" },
-                    ]}
-                    placeholder="All statuses"
-                />
+            <OpsPanel title={loaded ? `All registrations (${rows.length})` : "All registrations"}>
+                <div className="grid gap-4 md:grid-cols-2">
+                    <SelectField
+                        id="eligibility-filter"
+                        label="Eligibility"
+                        optional
+                        value={eligibility}
+                        onChange={setEligibility}
+                        options={[
+                            { value: "pending", label: "Pending" },
+                            { value: "eligible", label: "Eligible" },
+                            { value: "denied", label: "Denied" },
+                        ]}
+                        placeholder="All statuses"
+                    />
+                    <TextField
+                        id="registration-search"
+                        label="Search"
+                        value={search}
+                        onChange={setSearch}
+                        hint="Name, registration reference, or Sangam ID."
+                    />
+                </div>
+                <p className="mt-4 text-sm text-gray-300" aria-live="polite">
+                    {loading
+                        ? "Loading every registration…"
+                        : loaded
+                          ? `Showing ${visibleRows.length} of ${rows.length} registration${rows.length === 1 ? "" : "s"}.`
+                          : "Enter an edition ID to load registrations."}
+                </p>
                 <div className="mt-4 overflow-x-auto">
                     <table className="min-w-full text-left">
-                        <caption className="sr-only">Registrations awaiting eligibility decisions</caption>
+                        <caption className="sr-only">All registrations and their eligibility decisions</caption>
                         <thead>
                             <tr className="border-b border-white/20 text-sm text-gray-300">
                                 <th className="px-3 py-2">Name</th>
@@ -190,7 +231,7 @@ function AdminConsole() {
                             </tr>
                         </thead>
                         <tbody>
-                            {rows.map((row) => (
+                            {visibleRows.map((row) => (
                                 <tr key={`${row.registrationId}-${row.participantId}`} className="border-b border-white/10">
                                     <td className="px-3 py-3">{row.displayName}</td>
                                     <td className="px-3 py-3 font-mono text-sm">{row.registrationReference}</td>
@@ -218,7 +259,11 @@ function AdminConsole() {
                             ))}
                         </tbody>
                     </table>
-                    {rows.length === 0 && <p className="mt-4 text-gray-300">No rows loaded.</p>}
+                    {loaded && visibleRows.length === 0 && (
+                        <p className="mt-4 text-gray-300">
+                            {rows.length === 0 ? "No registrations yet." : "No registrations match the filters."}
+                        </p>
+                    )}
                 </div>
             </OpsPanel>
         </>
