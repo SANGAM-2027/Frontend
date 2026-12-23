@@ -5,7 +5,7 @@ import { ChevronRight } from "lucide-react";
 export const metadata: Metadata = {
     title: "About | Sangam IIT Delhi",
     description:
-        "SANGAM, IIT Delhi's inclusive sports initiative: from about 100 participants in 2024 to an expected 400+ athletes from 54 institutes in 2027.",
+        "SANGAM, IIT Delhi's inclusive sports initiative: from about 100 participants in 2024 to an expected 400+ athletes from 60+ institutes in 2027.",
     alternates: { canonical: "/about" },
     openGraph: {
         title: "About | Sangam IIT Delhi",
@@ -25,7 +25,7 @@ const milestones = [
 
 const stats = [
     { value: "400+", label: "Expected athletes in 2027" },
-    { value: "54", label: "Expected participating institutes" },
+    { value: "60+", label: "Expected participating institutes" },
     { value: "~100", label: "Participants in 2024" },
 ];
 
@@ -48,7 +48,7 @@ const journey = [
     {
         year: "2027",
         title: "Towards a Pan-India Platform",
-        body: "The upcoming edition of SANGAM aims to take this vision further, with an expected participation of 400+ student athletes from 54 institutes across India. This next chapter represents an important step towards building a nationwide community that celebrates sporting talent, diversity and inclusion.",
+        body: "The upcoming edition of SANGAM aims to take this vision further, with an expected participation of 400+ student athletes from 60+ institutes across India. This next chapter represents an important step towards building a nationwide community that celebrates sporting talent, diversity and inclusion.",
     },
 ];
 
@@ -204,7 +204,7 @@ export default function AboutPage() {
                     <div className="mt-6 space-y-4 text-base leading-relaxed text-gray-100 md:text-lg" style={bodyFont}>
                         <p>
                             From its beginnings with approximately 100 participants to an anticipated gathering of over 400 athletes
-                            from 54 institutions, SANGAM&apos;s journey reflects the growing recognition of inclusive sports in
+                            from 60+ institutions, SANGAM&apos;s journey reflects the growing recognition of inclusive sports in
                             higher education.
                         </p>
                         <p>

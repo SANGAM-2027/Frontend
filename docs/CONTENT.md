@@ -92,7 +92,7 @@ All names come from S3, oae.iitd.ac.in/Teams. That page lists no individual emai
 Photos are hosted on S3 (DigitalOcean CDN links). `image` is `null` until the assets workstream supplies local copies.
 
 ### Stats (`about.stats`)
-- 300+ athletes, 7 IITs and 6+ sports come from SANGAM 2026 (S10–S13).
+- 250+ athletes (set by the Sangam team; press reports said about 300), 7 IITs and 6+ sports come from SANGAM 2026 (S10–S13).
 - 3 editions: 2024, 2025 and 2026 (S6, S7).
 
 ## Needs confirmation from the Sangam team
@@ -111,4 +111,4 @@ Photos are hosted on S3 (DigitalOcean CDN links). `image` is `null` until the as
 12. **Dedicated Sangam email** (the Gmail account pending with Monu sir), plus any Sangam social media handles. None were found.
 13. **Domain**: still a placeholder, and the code has two different values: `sangam.iitd.ac.in` (`lib/data/site.ts`) and `sangam-iitd.com` (`components/brand.ts`).
 14. **Tagline**: the site uses "Where inclusion takes the field", from the SANGAM 2026 stage backdrop. Confirm it carries over to the next edition.
-15. **2025 participant count discrepancy**: 110 vs 63 + 77 = 140, and 2026 is reported as ~300 vs 350+. The site uses "300+".
+15. **2025 participant count discrepancy**: 110 vs 63 + 77 = 140, and 2026 is reported as ~300 vs 350+. The site uses "250+", as set by the Sangam team.

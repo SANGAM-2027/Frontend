@@ -4,7 +4,7 @@
 export type StatIcon = "users" | "school" | "trophy" | "calendar" | "medal";
 
 export interface Stat {
-  /** Display value, e.g. "300+". */
+  /** Display value, e.g. "250+". */
   number: string;
   label: string;
   icon: StatIcon;
@@ -48,7 +48,7 @@ export const about: AboutContent = {
     paragraphs: [
       "SANGAM is IIT Delhi's inclusive inter-college sports meet for students with disabilities. It was introduced to boost the involvement of students with disabilities in extracurricular activities and to kickstart inclusivity in sports at IIT Delhi. The first edition was held on 16 March 2024.",
       "Organised by the Office of Accessible Education (OAE) under the Office of Diversity & Inclusion, SANGAM brings together athletes with disabilities from IITs, central universities and colleges across the NCR to compete in athletics, cricket, blind cricket, badminton, chess, blind chess, table tennis and more, with classification categories so that competition is fair.",
-      "SANGAM 2026 drew around 300 student athletes from seven IITs, the University of Delhi, JNU and colleges across the NCR. IIT Delhi aims to grow SANGAM into a pan-India inclusive sports platform and invites more institutions to join.",
+      "SANGAM 2026 drew more than 250 student athletes from seven IITs, the University of Delhi, JNU and colleges across the NCR. IIT Delhi aims to grow SANGAM into a pan-India inclusive sports platform and invites more institutions to join.",
     ],
   },
   oae: {
@@ -69,7 +69,7 @@ export const about: AboutContent = {
     ],
   },
   stats: [
-    { number: "300+", label: "Athletes", icon: "users", note: "SANGAM 2026" },
+    { number: "250+", label: "Athletes", icon: "users", note: "SANGAM 2026" },
     { number: "7", label: "IITs", icon: "school", note: "SANGAM 2026" },
     { number: "6+", label: "Sports", icon: "trophy", note: "SANGAM 2026" },
     { number: "3", label: "Editions", icon: "calendar", note: "2024, 2025, 2026" },
@@ -107,7 +107,7 @@ export const about: AboutContent = {
       year: 2026,
       label: "SANGAM 2026",
       date: "17–18 January 2026",
-      participants: "300+",
+      participants: "250+",
       institutions: "7 IITs, DU, JNU and NCR colleges",
       highlights: [
         "Inaugurated by Prof. Rangan Banerjee, Director, IIT Delhi",

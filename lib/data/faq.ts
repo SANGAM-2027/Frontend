@@ -59,15 +59,7 @@ export const faqs: FaqItem[] = [
     question: "When and where is SANGAM held?",
     // TODO(confirm): dates and venue for this edition.
     answer:
-      "SANGAM takes place on the IIT Delhi campus in Hauz Khas, New Delhi. SANGAM 2026 was held on 17–18 January 2026 at the Mittal Sports Complex. Dates for the next edition will be announced soon.",
-    confirmed: false,
-  },
-  {
-    id: "registration",
-    question: "How do I register?",
-    // TODO(confirm): registration process, deadline and fee (if any).
-    answer:
-      "Register through the Register page on this website. Registrations for the next edition will open once dates are announced.",
+      "SANGAM takes place on the IIT Delhi campus in Hauz Khas, New Delhi. SANGAM 2027 will be held on 16–17 January 2027 at the Mittal Sports Complex.",
     confirmed: false,
   },
   {

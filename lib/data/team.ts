@@ -38,6 +38,7 @@ export const team: TeamMember[] = [
   {
     name: "Prof. Deepak Kumar",
     role: "Dean, Diversity & Inclusion",
+    department: "Centre for Automotive Research and Tribology (CART)",
     group: "leadership",
     image: null,
     confirmed: true,

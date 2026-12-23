@@ -211,8 +211,8 @@ export const events: SangamEvent[] = [
     id: "javelin-throw",
     name: "Javelin Throw",
     category: "athletics",
-    // TODO(confirm): classes.
-    classes: ["visual-b1", "visual-b2", "visual-b3", "lower-limb", "upper-limb", "hearing", "wheelchair"],
+    // Not open to students with visual impairment.
+    classes: ["lower-limb", "upper-limb", "hearing", "wheelchair"],
     eligibility: "Students with disabilities, grouped by classification, including seated throwers.",
     // TODO(confirm): format and number of attempts.
     format: "Individual field event, by category",
@@ -229,14 +229,14 @@ export const events: SangamEvent[] = [
     id: "long-jump",
     name: "Long Jump",
     category: "athletics",
-    // TODO(confirm): classes.
-    classes: ["visual-b1", "visual-b2", "visual-b3", "lower-limb", "upper-limb", "hearing"],
+    // Not open to students with visual impairment.
+    classes: ["lower-limb", "upper-limb", "hearing"],
     eligibility: "Students with disabilities, grouped by classification.",
     // TODO(confirm): format and number of attempts.
     format: "Individual field event, by category",
     // TODO(confirm): venue (likely the IIT Delhi athletics ground).
     venue: VENUE_TBA,
-    description: "A field event with separate classes for visual impairment and other disabilities.",
+    description: "A field event with separate classes for different disabilities.",
     icon: "athletics",
     image: icon("athletics"),
     teamEvent: false,
@@ -247,8 +247,8 @@ export const events: SangamEvent[] = [
     id: "shotput",
     name: "Shotput",
     category: "athletics",
-    // TODO(confirm): classes.
-    classes: ["visual-b1", "visual-b2", "visual-b3", "lower-limb", "upper-limb", "hearing", "wheelchair"],
+    // Not open to students with visual impairment.
+    classes: ["lower-limb", "upper-limb", "hearing", "wheelchair"],
     eligibility: "Students with disabilities, grouped by classification, including seated throwers.",
     // TODO(confirm): format and number of attempts.
     format: "Individual field event, by category",
