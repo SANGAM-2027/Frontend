@@ -78,14 +78,14 @@ export const team: TeamMember[] = [
     name: "Sashank Sekhar Sabat",
     role: "Student Representative – SAC (PwD)",
     group: "student-coordinators",
-    image: "/team/prof-deepak_kumar.png",
+    image: null,
     confirmed: true,
   },
   // TODO(confirm): Sangam student coordinator names, photos and emails.
-  { name: "Overall Coordinator (TBA)", role: "Overall Coordinator", group: "student-coordinators", image: "/team/prof-sujan-b-babu.png", confirmed: false },
-  { name: "Events Coordinator (TBA)", role: "Events Coordinator", group: "student-coordinators", image: "/team/prof-gourab-kar.png", confirmed: false },
-  { name: "Hospitality Coordinator (TBA)", role: "Hospitality & Accessibility Coordinator", group: "student-coordinators", image: "/team/anushka-augustine.png", confirmed: false },
-  { name: "Media & Publicity Coordinator (TBA)", role: "Media & Publicity Coordinator", group: "student-coordinators", image: "/team/monu-kumar.png", confirmed: false },
+  { name: "Overall Coordinator (TBA)", role: "Overall Coordinator", group: "student-coordinators", image: null, confirmed: false },
+  { name: "Events Coordinator (TBA)", role: "Events Coordinator", group: "student-coordinators", image: null, confirmed: false },
+  { name: "Hospitality Coordinator (TBA)", role: "Hospitality & Accessibility Coordinator", group: "student-coordinators", image: null, confirmed: false },
+  { name: "Media & Publicity Coordinator (TBA)", role: "Media & Publicity Coordinator", group: "student-coordinators", image: null, confirmed: false },
   { name: "Volunteers Coordinator (TBA)", role: "Volunteers Coordinator", group: "student-coordinators", image: null, confirmed: false },
 ];
 
