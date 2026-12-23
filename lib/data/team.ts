@@ -35,12 +35,12 @@ export const teamGroupOrder: TeamGroup[] = [
 export const team: TeamMember[] = [
   // From https://oae.iitd.ac.in/Teams (photos hosted there; assets workstream to supply local copies).
   // TODO(confirm): whether each person wants to be listed on the Sangam site, and their Sangam roles.
-  {
+    {
     name: "Prof. Deepak Kumar",
     role: "Dean, Diversity & Inclusion",
     department: "Centre for Automotive Research and Tribology (CART)",
     group: "leadership",
-    image: null,
+    image: "/team/prof-deepak_kumar.png",
     confirmed: true,
   },
   {
@@ -48,7 +48,7 @@ export const team: TeamMember[] = [
     role: "Faculty Advisor, OAE",
     department: "Department of Physics",
     group: "faculty",
-    image: null,
+    image: "/team/prof-sujan-b-babu.png",
     confirmed: true,
   },
   {
@@ -56,35 +56,36 @@ export const team: TeamMember[] = [
     role: "Faculty Advisor, OAE",
     department: "Department of Design",
     group: "faculty",
-    image: null,
+    image: "/team/prof-gourab-kar.png",
     confirmed: true,
   },
   {
     name: "Anoushka Augustine",
     role: "Consultant, OAE",
     group: "oae-staff",
-    image: null,
+    image: "/team/anushka-augustine.png",
     confirmed: true,
   },
   {
     name: "Monu Kumar",
     role: "Sr. Office Assistant, OAE",
     group: "oae-staff",
-    image: null,
+    image: "/team/monu-kumar.png",
     confirmed: true,
   },
+
   {
     name: "Sashank Sekhar Sabat",
     role: "Student Representative – SAC (PwD)",
     group: "student-coordinators",
-    image: null,
+    image: "/team/prof-deepak_kumar.png",
     confirmed: true,
   },
   // TODO(confirm): Sangam student coordinator names, photos and emails.
-  { name: "Overall Coordinator (TBA)", role: "Overall Coordinator", group: "student-coordinators", image: null, confirmed: false },
-  { name: "Events Coordinator (TBA)", role: "Events Coordinator", group: "student-coordinators", image: null, confirmed: false },
-  { name: "Hospitality Coordinator (TBA)", role: "Hospitality & Accessibility Coordinator", group: "student-coordinators", image: null, confirmed: false },
-  { name: "Media & Publicity Coordinator (TBA)", role: "Media & Publicity Coordinator", group: "student-coordinators", image: null, confirmed: false },
+  { name: "Overall Coordinator (TBA)", role: "Overall Coordinator", group: "student-coordinators", image: "/team/prof-sujan-b-babu.png", confirmed: false },
+  { name: "Events Coordinator (TBA)", role: "Events Coordinator", group: "student-coordinators", image: "/team/prof-gourab-kar.png", confirmed: false },
+  { name: "Hospitality Coordinator (TBA)", role: "Hospitality & Accessibility Coordinator", group: "student-coordinators", image: "/team/anushka-augustine.png", confirmed: false },
+  { name: "Media & Publicity Coordinator (TBA)", role: "Media & Publicity Coordinator", group: "student-coordinators", image: "/team/monu-kumar.png", confirmed: false },
   { name: "Volunteers Coordinator (TBA)", role: "Volunteers Coordinator", group: "student-coordinators", image: null, confirmed: false },
 ];
 
