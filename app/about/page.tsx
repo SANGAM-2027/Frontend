@@ -101,6 +101,36 @@ export default function AboutPage() {
                     </p>
                 </header>
 
+                {/* Director welcome address */}
+                <section
+                    aria-labelledby="director-welcome-heading"
+                    className="mx-auto mb-14 max-w-4xl rounded-2xl border border-white/10 bg-black/50 p-6 shadow-2xl backdrop-blur-md md:p-8"
+                >
+                    <h2
+                        id="director-welcome-heading"
+                        className="font-ethnocentric text-xl tracking-wider text-cyan-400 md:text-2xl"
+                    >
+                        Welcome Address — Director, IIT Delhi
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-gray-200 md:text-base" style={bodyFont}>
+                        A welcome to SANGAM participants from our partner universities across India.
+                    </p>
+                    <div className="relative mt-6 aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
+                        <video
+                            className="h-full w-full"
+                            controls
+                            playsInline
+                            preload="metadata"
+                            controlsList="nodownload"
+                        >
+                            <source src="/videos/director-welcome.mp4" type="video/mp4" />
+                            {/* Captions: add <track kind="captions" src="/videos/director-welcome.vtt" srcLang="en" label="English" default /> once a .vtt file is available. */}
+                            Your browser does not support embedded video. The welcome address from the Director of IIT Delhi
+                            cannot be played here.
+                        </video>
+                    </div>
+                </section>
+
                 {/* Milestone strip */}
                 <section aria-labelledby="milestones-heading" className="mx-auto mb-10 max-w-5xl">
                     <h2 id="milestones-heading" className="sr-only">Milestones</h2>
